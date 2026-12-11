@@ -2,18 +2,9 @@
 
 The parity checklist is generated from named tests. A passing browser test establishes the behavior it asserts on its fixture. The following checks need additional evidence before release.
 
-## V2 check boundaries
+## Browser test coverage
 
-The V2 results in [the reader workflow notes](V2.md) take precedence over earlier observations. The current side-panel test opens Chrome’s native panel through the keyboard and attaches to the browser-owned document. Other editor tests use the same extension document in a source-bound tab. Neither simulates a real screen reader or an operating-system context menu. The previous D-39 action has moved to Library under the approved privacy revision.
-
-## Local 0.2.0 evidence · 9 December 2026
-
-- On the macOS development host, all 117 Playwright checks passed in the full run with zero flakes, failures or skips. The temporary PocketBase suite passed 26 checks. Earlier runs caught a delayed focus that interrupted consecutive PDF marks. All nine PDF cases across three focused repetitions then passed.
-- A final restore hardening change followed the full run. A ten-case check of the rebuilt packages verified the extracted ZIP, native panel, folder exchange, PDF reader, legacy upgrade, protected profile, locking and offline restore. A destination with saved integration settings was rejected without writing a record. This focused check did not repeat every browser or server case.
-- All 230 unit tests and 22 companion tests passed. V8 reported 92.82% statements, 87.22% branches, 94.81% functions and 95.35% lines across the expanded core include list in vitest.config.ts. Timed queries on 10,000 rows were sensitive to contention in one run with concurrent coverage workers. Three workers now bound that load. The limits stay at 50 ms for search and 100 ms for opening the panel.
-- Type checking, lint, license inventory and seven identity and store-automation fixtures passed. Both ZIP contents matched their build trees and extracted copies. A fresh installation of the locked companion dependencies in a temporary directory passed all 22 tests from the source ZIP. No OS registration or desktop application setup occurred.
-- The five packaged build trees passed the static scanner and 18 negative controls. The destination check covered 154 first-party sources, 31 named hosts and 21 negative controls. The policy contained 581 words. This does not establish P-01, P-02, P-03, P-12 or P-14 across every runtime and transport.
-- The documentation preview passed automated accessibility, local link, network, CSP and mobile no-script checks on 17 pages. The home, privacy and features pages scored 100 in all four local Lighthouse categories. The other 14 pages were outside this Lighthouse sample.
+The side-panel test opens Chrome’s native panel from the keyboard and attaches to the browser-owned document. Other editor tests use the same extension document in a source-bound tab. These checks do not exercise a real screen reader or an operating-system context menu.
 
 ## Incomplete acceptance checks
 

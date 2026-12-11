@@ -19,7 +19,7 @@
 - Keep device preferences local until encrypted synchronization is verified. Do not use browser account sync implicitly.
 - V2 uses a native side panel or a separate source-bound extension tab. Page selection never creates a sidebar frame.
 - Keep personal symbols in a closed drawing layer and notes, labels and images in extension-owned frames. The surrounding page can still detect visible shapes and frame locations.
-- Use local study cues and sticker packs. Remove online image search in 0.3.3, retain previously saved images and distribute the Lucide notices.
+- Use local study cues and sticker packs. Preserve saved images and distribute the Lucide notices.
 - Require acknowledged companion suspension before enabling app lock after a prior sync. A previously copied SQLite file still needs operating-system protection.
 - Exclude private notes, page pins and stickies from classroom exports. Keep only expected structured fields on classroom import.
 - Default new encrypted share links to seven days. Offer one day, thirty days or no expiry. Preserve pre-upgrade links and enforce expiration on the server.

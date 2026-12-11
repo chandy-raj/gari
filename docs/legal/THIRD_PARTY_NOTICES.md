@@ -2,7 +2,7 @@
 
 The inventory covers runtime and optional packages in the application, companion and static site lockfiles. Build and test tools are excluded. Each package retains its own copyright and license. License texts are distributed in the upstream packages. The bundled Montserrat and Nunito font licenses are in [public/fonts](../../public/fonts).
 
-The local test and self-hosting instructions use PocketBase under the MIT license. The server binary is downloaded separately. Previous source versions carry the [original notice](../LEGACY_LICENSE.txt).
+The local test and self-hosting instructions use PocketBase under the MIT license. The server binary is downloaded separately. See the [source attribution](ATTRIBUTION.txt).
 
 ## Browser and web library
 

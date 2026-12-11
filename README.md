@@ -32,4 +32,4 @@ Gari saves notes and highlights in your browser profile by default and works wit
 
 ## License
 
-Gari is available under the [GNU Affero General Public License v3.0 or later](LICENSE). See the [licensing documents](docs/legal/), [third-party notices](docs/legal/THIRD_PARTY_NOTICES.md), and [earlier license notice](docs/LEGACY_LICENSE.txt).
+Gari is distributed under the [GNU Affero General Public License v3.0 or later](LICENSE). [Third-party notices](docs/legal/THIRD_PARTY_NOTICES.md)

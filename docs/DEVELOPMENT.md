@@ -22,7 +22,7 @@ Follow the [companion guide](COMPANION.md) for instructions on connecting a brow
 
 ## Other builds
 
-For the separate Everyday Chrome preview, run `npm ci` and `npm run build:everyday`. Load `.output/everyday` from Chrome’s **Load unpacked** control in a separate test profile. Keep V2 installed and make an encrypted library backup before switching folders. A different folder can have a different extension ID and an empty library.
+For the separate Everyday Chrome preview, run `npm ci` and `npm run build:everyday`. Load `.output/everyday` from Chrome’s **Load unpacked** control in a separate test profile. Keep your existing installation and make an encrypted library backup before switching folders. A different folder can have a different extension ID and an empty library.
 
 Everyday works on permitted HTTP and HTTPS pages. It excludes private windows and disables connected services. Click Gari to open Chrome’s side panel. Use Alt+J and Alt+K to move between highlights. Browser pages and the Chrome Web Store are restricted. Open local PDFs with **Add → Upload document**. The instructions below also cover the separate development build.
 
