@@ -5,5 +5,6 @@ message: "Cite the release or commit used for your work."
 authors:
   - name: Gari contributors
 license: AGPL-3.0-or-later
-url: "https://gari.book"
+url: "https://github.com/chandy-raj/gari"
+repository-code: "https://github.com/chandy-raj/gari"
 abstract: "A local-first browser extension and web library for highlights and notes."
