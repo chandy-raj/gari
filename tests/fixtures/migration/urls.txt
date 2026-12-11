@@ -1,0 +1,3 @@
+https://example.org/path
+https://example.org/path
+bad url

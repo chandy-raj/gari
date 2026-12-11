@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: Gari
+type: software
+message: "Cite the release or commit used for your work."
+authors:
+  - name: Gari contributors
+license: AGPL-3.0-or-later
+url: "https://gari.book"
+abstract: "A local-first browser extension and web library for highlights and notes."

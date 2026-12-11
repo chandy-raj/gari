@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.capture {
+  margin: 24px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.capture h2 {
+  font-family: "Montserrat Variable", sans-serif;
+  font-weight: 550;
+}
+.capture canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 16px auto;
+  touch-action: none;
+  cursor: crosshair;
+  outline: 1px solid var(--line);
+}
+.capture label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.capture input[type="number"] {
+  width: 100px;
+}
+.capture output {
+  color: var(--muted);
+}

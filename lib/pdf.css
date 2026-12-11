@@ -1,0 +1,79 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.pdf-viewer {
+  min-width: 0;
+}
+.pdf-viewer .pdf-scroll {
+  overflow: auto;
+  max-height: 70vh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.pdf-viewer .pdf-sheet {
+  position: relative;
+  background: white;
+  padding: 0;
+  margin: auto;
+}
+.pdf-sheet canvas {
+  display: block;
+}
+.pdf-sheet .pdf-mark {
+  padding: 0;
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.68;
+  mix-blend-mode: multiply;
+}
+.pdf-sheet .pdf-text {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-align: initial;
+  text-size-adjust: none;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.pdf-text :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+  user-select: text;
+  font-size: calc(var(--text-scale-factor) * var(--font-height, 0px));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1))
+    scale(var(--min-font-size-inv));
+}
+.pdf-text .markedContent {
+  display: contents;
+}
+.pdf-text span::selection {
+  background: #7faacb80;
+}
+.pdf-viewer output {
+  display: block;
+  color: var(--muted);
+}
+.pdf-viewer .pdf-notes {
+  display: grid;
+  gap: 8px;
+}
+.pdf-notes textarea {
+  width: 100%;
+}
+
+.pdf-sheet .pdf-mark:is(.box,.circle,.underline) {
+  box-sizing: border-box;
+  background: transparent;
+  color: #9c7113;
+  opacity: 1;
+  border: 2px solid currentColor;
+}
+.pdf-sheet .pdf-mark.circle { border-radius: 50%; }
+.pdf-sheet .pdf-mark.underline { border-width: 0 0 2px; }
+.pdf-sheet .pdf-mark.moss { color: #60833a; }
+.pdf-sheet .pdf-mark.fjord { color: #3d7796; }
+.pdf-sheet .pdf-mark.clay { color: #ad604b; }

@@ -1,0 +1,176 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+body:has(.settings-open,.library-home){background:light-dark(#f6f6f7,#1d1d1f)}
+.library-app:is(.settings-open,.library-home){
+ --paper:light-dark(#f6f6f7,#1d1d1f);--surface:light-dark(#fff,#272729);--selected:light-dark(#fff,#272729);
+ --line:light-dark(#dbdbde,#3b3b3d);--muted:light-dark(#65666a,#b5b5ba);--ink:light-dark(#222327,#f0f0f2);
+ --green:light-dark(#237a36,#30823f);--green-ink:light-dark(#1f7138,#8ddd86);
+ --rail:light-dark(#ececee,#242426);--subtle:light-dark(#dfe0e4,#38383b);
+ --rail-w:244px;--side:clamp(24px,4vw,64px);
+ max-width:none;padding:0;color:var(--ink);font:14px/1.48 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif
+}
+.settings-open .masthead{height:64px;padding:10px var(--side) 10px 12px;border:0;justify-content:flex-start;background:linear-gradient(to right,var(--rail) calc(var(--rail-w) - 1px),var(--line) calc(var(--rail-w) - 1px) var(--rail-w),var(--paper) var(--rail-w))}
+.settings-path{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.settings-path h1{margin:0;letter-spacing:-.025em;font:650 18px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink)}
+.settings-path .path-divider{color:var(--muted);opacity:.78}
+.settings-open .settings-home{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:6px 10px;color:var(--ink);background:var(--subtle);border:none;border-radius:8px;font:500 14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.settings-open .settings-home svg{width:16px;height:16px}
+.settings-open .settings-home:hover{background:light-dark(#d2d3d8,#49494c)}
+.settings-open .settings-home:focus-visible{outline-offset:2px}
+.settings-open .preference-area{display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);gap:0;padding:0;min-height:calc(100dvh - 64px);background:linear-gradient(to right,var(--rail) calc(var(--rail-w) - 1px),var(--line) calc(var(--rail-w) - 1px) var(--rail-w),var(--paper) var(--rail-w))}
+.settings-open .preference-area .pref-rail{display:flex;flex-flow:column nowrap;gap:2px;top:64px;align-self:start;max-height:calc(100dvh - 64px);padding:8px 11px 28px;scrollbar-width:thin;overflow:auto}
+.settings-open .pref-picker{display:none}
+.settings-open .preference-area .pref-rail button{border:0;min-height:34px;flex:none;border-radius:8px;padding:6px 10px;gap:11px;justify-content:flex-start;color:var(--ink);font:400 14px/1.42 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.settings-open .pref-rail button svg{height:17px;width:17px;color:var(--muted)}
+.settings-open .preference-area .pref-rail button:hover{background:var(--subtle)}
+.settings-open .preference-area .pref-rail button[aria-current=page]{background:var(--green);color:white;font-weight:600}
+.settings-open .pref-rail button[aria-current=page] svg{color:#fff}
+.settings-open .pref-rail button:focus-visible{outline-offset:1px}
+.settings-open .preference-content{margin:4px auto 0;width:min(100%,calc(744px + var(--side) * 2));padding:0 var(--side) 60px;min-width:0;position:relative}
+.settings-open .preference-content h2{font:650 22px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:-.6px;margin:0 0 26px}
+.settings-open .preference-content h3{font:600 14px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:-.12px;margin:27px 0 9px 12px}
+.settings-open .preference-content h2+h3{margin-top:0}
+.settings-open .preference-content :is(input,summary,textarea,label,select,button){font-family:inherit;font-size:13px;line-height:1.4}
+.settings-open .preference-content :is(button,select,input:not([type=checkbox])){min-height:30px}
+.settings-open .preference-content p,.settings-open .preference-content small{color:var(--muted);font-size:13px;line-height:1.5}
+.settings-open .preference-content output:empty{display:none}
+.settings-open .preference-content output:not(:empty){font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.settings-open .preference-content [role=alert]{color:light-dark(#9c291d,#ffaaa1)}
+.settings-open .pref-group,.settings-open .connection-settings>details,.settings-open .reading-sites>details,.settings-open .reading-sites>.rs-line,.settings-open .preference-content .study-packs>.study-row{
+ display:block;background:var(--surface);border-radius:12px;border:1px solid light-dark(#00000008,#ffffff04);padding:0 12px;box-shadow:0 1px 2px #00000006;max-width:100%;overflow-wrap:anywhere
+}
+.settings-open .pref-group>*+*{border-top:1px solid var(--line)!important}
+.settings-open .pref-group>:is(.p-row,.rs-line):not(:first-child){border-radius:0}
+.settings-open .preference-content .p-row,.settings-open .preference-content .pref-group>details>summary,.settings-open .preference-content .connection-settings>details>summary,.settings-open .reading-sites>.rs-line,.settings-open .reading-sites .rs-line,.settings-open .reading-sites>details>summary{
+ display:flex;align-items:center;justify-content:flex-start;flex-flow:row nowrap;text-align:left;gap:10px;margin:0;padding:10px 2px;min-height:46px;width:100%;color:var(--ink);font-size:14px;font-weight:450;border:0;background:transparent
+}
+.settings-open .preference-content .p-row:has([role=switch]){cursor:pointer}
+.settings-open .pref-group button.p-row:hover,.settings-open .preference-content details:not([open])>summary:hover{color:var(--green-ink)}
+.settings-open .p-row>:is(.p-value,button,select,input[type=checkbox]),.settings-open .p-value,.settings-open .p-row>.go,.settings-open .rs-line .rs-options{margin-left:auto;flex-shrink:0}
+.settings-open .p-row .p-value+.go{margin-left:0}
+.settings-open .p-value,.settings-open .p-row>.go{color:var(--muted);font-size:13px;font-weight:400}
+.settings-open .p-value{max-width:56%;text-align:right;overflow-wrap:anywhere}
+.settings-open .p-row small{display:block;font-size:12px}
+.settings-open .p-row .quill{width:19px}
+.settings-open .p-icon{color:#fff;background:#777982;width:22px;height:22px;padding:3.5px;border-radius:6px;stroke-width:2;flex-shrink:0}
+.settings-open .p-icon.blue{background:#327ae1}.settings-open .p-icon.amber{background:#d99311}.settings-open .p-icon.red{background:#d75049}.settings-open .p-icon.purple{background:#9562cb}.settings-open .p-icon.violet{background:#6c5de3}.settings-open .p-icon.teal{background:#138d96}.settings-open .p-icon.green{background:#338657}
+.settings-open .preference-content [role=switch][type=checkbox]{appearance:none;box-sizing:border-box;position:relative;margin:0 0 0 auto;cursor:pointer;flex:0 0 36px;width:36px;height:21px;padding:0;border:0;border-radius:16px;background:light-dark(#b6b7bb,#515155);transition:background .15s}
+.settings-open .preference-content [role=switch][type=checkbox]:after{content:'';position:absolute;width:17px;height:17px;background:#fff;border-radius:50%;left:2px;top:2px;box-shadow:0 1px 3px #0003;transition:transform .15s}
+.settings-open .preference-content [role=switch][type=checkbox]:checked{background:light-dark(#28823f,#52ad48)}
+.settings-open .preference-content [role=switch][type=checkbox]:checked:after{transform:translateX(15px)}
+.settings-open .preference-content [role=switch][type=checkbox]:disabled{opacity:.5;cursor:default}
+.settings-open .pref-group>details,.settings-open .connection-settings>details,.settings-open .reading-sites>details{margin:0;border:0}
+.settings-open :is(.pref-group,.connection-settings,.reading-sites)>details>summary{list-style:none}
+.settings-open :is(.pref-group,.connection-settings,.reading-sites)>details>summary::-webkit-details-marker{display:none}
+.settings-open :is(.pref-group,.connection-settings,.reading-sites)>details>summary:after{content:'';width:6px;height:6px;flex:none;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);margin:0 5px 0 auto}
+.settings-open :is(.pref-group,.connection-settings,.reading-sites)>details>summary:has(.p-value):after{margin-left:2px}
+.settings-open :is(.pref-group,.connection-settings,.reading-sites)>details[open]>summary:after{transform:rotate(45deg)}
+.settings-open .preference-content :is(.pref-group,.connection-settings,.reading-sites)>details[open]{padding-bottom:12px}
+.settings-open .pref-inset{padding:2px 2px 12px}
+.settings-open .pref-inset textarea{display:block;margin:10px 0;resize:vertical}
+.settings-open .preference-content :is(.pref-group,.connection-settings,.sc-detail) :is(input,select,textarea):not([type=checkbox]){background:light-dark(#f7f7f8,#1c1c1e);border:1px solid var(--line);max-width:100%}
+.settings-open .preference-content .p-row>button,.settings-open .pref-inset button,.settings-open .sc-detail button,.settings-open .pref-group .controls button,.settings-open .connection-settings button{background:var(--subtle);padding:5px 11px;border-radius:7px}
+.settings-open .preference-content .pref-primary{background:var(--green);color:#fff}
+.settings-open .preference-content button:disabled{opacity:.48;cursor:default}
+.settings-open .connection-settings>details,.settings-open .connection-settings>.study{margin-bottom:10px;max-width:none}
+.settings-open .preference-content .reading-sites{margin:0;max-width:none}
+.settings-open .reading-sites>.rs-line{background:var(--surface);padding:12px 14px;border-radius:12px}
+.settings-open .reading-sites .preview-pick{padding-block:16px;flex-wrap:wrap}
+.settings-open .reading-sites>details{margin-top:22px}
+.settings-open .reading-sites>details>summary svg{display:none}
+.settings-open .rs-options button{padding:6px 8px}
+.settings-open .rs-options button:focus-visible{outline-offset:0}
+.settings-open .rs-options [aria-pressed=true]{font-weight:650}
+.settings-open .rs-chip{height:18px;width:18px}
+.settings-open .rs-sample{width:88px;height:53px}
+.settings-open .reading-sites .rs-line strong{font-weight:450}
+.settings-open .pref-group.theme-previews{display:flex;gap:14px;padding:18px;flex-wrap:wrap}
+.settings-open .theme-previews>button{display:grid;flex:1;gap:10px;min-width:98px;border:0!important;background:transparent;padding:4px;justify-items:center}
+.theme-previews button span{display:flex;align-items:center;gap:6px}
+.theme-sample{width:148px;max-width:100%;height:85px;background:var(--sample);border:1px solid #8884;display:grid;grid-template-columns:29% 1fr;border-radius:9px;position:relative;overflow:hidden}
+.theme-sample.light{--sample:#f8f8fa;--ink:#50555a}.theme-sample.dark{--sample:#1e1e21;--ink:#ccc}
+.theme-sample.system{--sample:linear-gradient(113deg,#fcfcfc 50%,#1e1e21 50%);--ink:#87898c}
+.theme-sample>div:first-child{background:#8882;padding:14px 5px}
+.theme-sample>div:first-child:before,.theme-sample i,.theme-sample b{content:'';display:block;background:var(--ink);opacity:.44;width:82%;height:4px;margin:8px 0;border-radius:6px}
+.theme-sample>div:first-child:before{background:#4baf49;opacity:1;width:100%;height:8px;margin:0}
+.theme-sample>div+div{padding:10px 12px}
+.theme-sample i:last-child{width:57%}.theme-sample b{height:7px;width:65%;opacity:.8}
+.theme-previews [aria-pressed=true] .theme-sample{outline:2px solid var(--green-ink);outline-offset:2px}
+.theme-sample svg{position:absolute;bottom:5px;right:6px;background:var(--green);border-radius:50%;color:white;padding:2px}
+.settings-open .sc-page{position:relative}
+.sc-tools{display:flex;align-items:center;gap:5px;position:absolute;right:0;top:-57px}
+.sc-tools button,.sc-filter{background:var(--surface);border-radius:8px;gap:4px}
+.settings-open .sc-tools input[type=search]{width:175px;max-width:38vw;background:var(--surface);border-color:var(--line)}
+.settings-open .sc-tools .sc-filter{padding:0 5px 0 10px;flex-wrap:nowrap;gap:2px}
+.settings-open .sc-tools select{background:transparent;cursor:pointer;width:102px;border:0;padding-left:4px}
+.sc-pop{position:absolute;right:0;top:calc(100% + 5px);z-index:5;box-shadow:0 5px 25px #0003}
+.sc-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(190px,1fr);gap:24px;align-items:start}
+.sc-list{background:var(--surface);border-radius:12px;overflow:auto;max-height:calc(100dvh - 160px);min-height:160px;padding:0 12px 12px;scrollbar-width:thin}
+.settings-open .sc-list h3{font-size:12px;color:var(--muted);margin:16px 6px 7px}
+.settings-open .sc-list button{width:100%;display:flex;justify-content:space-between;padding:9px 6px;border-radius:0;min-height:39px;border:0;border-top:1px solid var(--line);text-align:left}
+.settings-open .sc-list button:focus-visible{outline-offset:-2px}
+.sc-list span{display:flex;align-items:center;gap:6px}
+.settings-open .sc-list button:hover{background:var(--subtle)}
+.settings-open .sc-list button[aria-pressed=true]{background:var(--green);color:white;border-radius:7px}
+.sc-list kbd,.sc-current kbd{font:500 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;white-space:nowrap;color:var(--muted)}
+.sc-list [aria-pressed=true] kbd{color:white}
+.settings-open .sc-detail h3{margin:0}
+.settings-open .sc-detail p{margin:0;font-size:14px}
+.sc-detail{padding:12px 0}.sc-current kbd{font-size:19px}
+.sc-current{padding:16px 0}
+.sc-buttons,.sc-detail output{display:flex;align-items:center;gap:8px}.sc-detail output{margin-top:12px}
+.settings-open .sc-detail .sc-capture{border:1px solid var(--green-ink)}
+@media(max-width:900px){
+ .settings-open .sc-tools{position:relative;top:auto;flex-wrap:wrap;margin-bottom:15px}
+ .settings-open .sc-layout{grid-template-columns:1fr;gap:10px}.settings-open .sc-list{max-height:48vh}
+}
+@media(max-width:740px){
+ .library-app.settings-open{--side:16px}
+ .settings-open .masthead{background:var(--paper);height:54px;padding:8px 16px}
+ .settings-open .preference-area{display:block;background:none;min-height:auto}
+ .settings-open .preference-area .pref-rail{display:none}
+ .settings-open .pref-picker{display:block;margin:5px 16px 22px;width:calc(100% - 32px);background:var(--surface);font-size:14px}
+ .settings-open .preference-content h2{font-size:20px;margin-bottom:18px}
+ .settings-open .preference-content .theme-previews{gap:8px;padding:9px}
+ .settings-open .theme-previews>button{min-width:70px}
+ .settings-open .theme-sample{width:100%;height:61px}
+ .settings-open .theme-sample>div+div{padding:3px}
+ .settings-open .theme-previews button span{font-size:12px}.settings-open .theme-previews button span svg{display:none}
+ .settings-open .p-value{max-width:46%}
+}
+@media(pointer:coarse){
+ .settings-open .settings-home,.settings-open .preference-area .pref-rail button,.settings-open .preference-content :is(button,summary,select,.p-row),.settings-open .preference-content input:not([type=checkbox]){min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.settings-open *{transition:none!important}}
+
+
+.settings-open .preference-content .study {max-width:none; color:var(--ink); font:inherit; --study-soft:var(--muted);--study-line:var(--line);--study-face:var(--surface)}
+.settings-open .preference-content .study-packs {gap:10px}
+.settings-open .preference-content .study-packs>h3 {margin:0 0 0 12px}
+.settings-open .preference-content .study-packs>p {margin:-6px 12px 4px;color:var(--muted);font-size:13px}
+.settings-open .preference-content .study-packs>.study-row {gap:4px; padding:14px 16px}
+.settings-open .preference-content .study-packs>.study-row>strong {font:600 14px/1.4 -apple-system,BlinkMacSystemFont,sans-serif}
+.settings-open .preference-content .study-packs>.study-row>small:last-of-type {order:-1;color:var(--green-ink);font-size:12px;font-weight:600}
+.settings-open .preference-content .study-packs .pack-source {margin:0;border:0}
+.settings-open .preference-content .study-packs .pack-source summary {min-height:24px;padding:3px 0;color:var(--muted);font:inherit;font-size:12px}
+.settings-open .preference-content .study-packs .study-actions button {padding:6px 11px;min-height:32px;background:var(--subtle);color:var(--ink);font:inherit}
+.settings-open .preference-content .study-packs .study-actions .study-primary {background:var(--green);color:#fff}
+.settings-open .preference-content .study-packs>label {margin-top:14px;font:600 14px/1.55 -apple-system,BlinkMacSystemFont,sans-serif}
+.settings-open .preference-content .study-packs input[type=file] {border:none;background:var(--surface);padding:12px 14px;font:400 13px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);border-radius:12px}
+.settings-open .preference-content .study-packs input::file-selector-button {background:var(--subtle);color:var(--ink);border:0;border-radius:6px;padding:5px 10px;margin-right:10px}
+@media (pointer:coarse){.settings-open .preference-content .study-packs :is(.study-actions button,.pack-source summary){min-height:44px}}
+
+
+.settings-open .preference-content .pref-group>details>label {display:grid;gap:6px;min-width:0}
+.settings-open .preference-content .pref-group>details>label textarea {width:100%;min-height:106px;resize:vertical;line-height:1.5;padding:10px}
+
+.settings-open .connection-settings .study:has(.anki-settings){padding:0;background:var(--surface);border-radius:12px}
+.settings-open .anki-settings>.anki-connection{background:none;padding:0 13px 8px}
+.settings-open .anki-connection details{margin-top:0}
+.settings-open .anki-settings>summary,.settings-open .anki-connection details>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+.settings-open .preference-content .study>.anki-settings{margin:0;border:1px solid light-dark(#00000008,#ffffff04);border-radius:12px}
+.settings-open .anki-settings>summary{padding:0 13px;min-height:46px;font-size:14px;font-weight:450}
+.settings-open .anki-settings summary::-webkit-details-marker{display:none}
+.settings-open .anki-settings summary:after{content:"";width:6px;height:6px;flex:none;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);margin:0 5px 0 auto}
+.settings-open .anki-settings details[open]>summary:after,.settings-open .anki-settings[open]>summary:after{transform:rotate(45deg)}
+.settings-open .anki-settings>summary:after{margin-left:2px}
+.settings-open .anki-settings .p-value{margin-left:auto}

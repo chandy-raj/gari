@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.lens{margin:6px 0}.lens summary{padding-inline:0}
+.lens select,.lens input{max-width:100%;margin:2px 0}
+.lens>div{display:grid;grid-template-columns:74px 1fr;align-items:baseline;gap:6px;font-size:13px;margin:6px 0}
+.lens button{background:light-dark(#eeeae4,#151515);overflow-wrap:anywhere}
+.notes-view{max-width:840px;margin:26px auto;line-height:1.6}
+.notes-view h1{font-size:21px;margin:24px 0}.notes-view h2{font-size:17px}
+.aligned-note{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:15px 0;break-inside:avoid;border-bottom:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.print-synthesis{display:none;white-space:pre-wrap}
+@media(max-width:540px){.aligned-note{grid-template-columns:1fr;gap:6px}.aligned-note.headings{display:none}}
+@media print{
+ .library-app:has(.notes-view)>:not(.notes-view),.notes-view .controls,.notes-view textarea,.notes-view output{display:none!important}
+ .notes-view,.notes-view mark{color:black!important;background:white!important}
+ .aligned-note{grid-template-columns:1fr 1fr}.print-synthesis{display:block}
+ .notes-view mark{font-weight:650}.notes-view{margin:0}
+}

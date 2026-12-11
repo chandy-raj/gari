@@ -1,0 +1,85 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.query-box {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.query-box .search {
+  padding-right: 0;
+}
+.query-panel {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+  max-height: 55vh;
+  overflow: auto;
+}
+.query-panel p {
+  margin: 8px 12px;
+}
+.query-panel .candidate {
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+  text-align: start;
+  width: 100%;
+}
+.query-panel .active {
+  background: var(--selected);
+}
+.pinned,
+.pinned > div,
+.meaning-grid label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.pinned {
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.pinned button:first-child {
+  overflow-wrap: anywhere;
+  text-align: start;
+  min-width: 0;
+}
+.pinned > div {
+  max-width: 100%;
+  justify-content: space-between;
+}
+.meaning-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(224px, 100%), 1fr));
+  gap: 8px 24px;
+  margin: 8px 0 16px;
+}
+.meaning-grid label {
+  justify-content: space-between;
+}
+.meaning-grid input {
+  min-width: 0;
+}
+.meaning-grid span {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1260px) {
+  main:has(> aside.pinned) {
+    position: relative;
+    max-width: 1280px;
+    padding-inline-start: 296px;
+  }
+  main > aside.pinned {
+    position: absolute;
+    top: 208px;
+    left: 48px;
+    width: 216px;
+    max-height: 68vh;
+    overflow: auto;
+    display: block;
+    padding: 8px;
+  }
+}

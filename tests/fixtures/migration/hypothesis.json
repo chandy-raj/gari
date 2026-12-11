@@ -1,0 +1,1 @@
+{"rows":[{"uri":"https://example.org/","text":"My note","tags":["research"],"target":[{"selector":[{"type":"TextQuoteSelector","exact":"Quote","prefix":"a ","suffix":" b"},{"type":"TextPositionSelector","start":2,"end":7}]}]}]}

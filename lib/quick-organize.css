@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.organizers{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin-block:6px}
+.quick{position:relative;flex:1 1 125px;min-width:0}
+.quick .quick-box{display:flex;align-items:center;gap:3px;flex-wrap:wrap;border-radius:6px;background:light-dark(#efede9,#141414);padding:2px 6px}
+.quick .quick-box input{width:66px;flex:1 0 66px;padding:3px;background:transparent;border:0;margin:0;min-height:27px;font:inherit;font-size:13px}
+.quick svg{height:13px;width:13px;flex:none}
+.quick .quick-box button,.quick-list button{display:flex;align-items:center;min-height:24px;min-width:0;padding:3px 5px;gap:4px;border:0;font:inherit;font-size:13px;max-width:100%;overflow-wrap:anywhere}
+.quick .quick-box button,.quick-list button.pointed,.quick-list button:hover{background:light-dark(#e0dfd9,#303030)}
+.quick-list{position:absolute;top:calc(100% + 4px);left:0;width:max(100%,min(210px,70vw));max-height:170px;overflow:auto;padding:4px;background:light-dark(#fffefa,#101010);box-shadow:0 6px 24px #0002;border:1px solid light-dark(#d9d6cb,#373737);z-index:40;border-radius:6px}
+.quick:last-child .quick-list{right:0;left:auto}
+.quick-list span{font-size:12px;padding:5px;display:block}
+.quick-list button{width:100%;justify-content:flex-start;text-align:left;min-height:32px}
+@media(pointer:coarse){.quick .quick-box button,.quick .quick-box input,.quick-list button{min-height:44px}}

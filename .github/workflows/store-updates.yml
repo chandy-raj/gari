@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Store updates
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: store-updates-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: >-
+      github.event.repository.private == false &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      chrome: ${{ steps.release.outputs.chrome }}
+      firefox: ${{ steps.release.outputs.firefox }}
+    steps:
+      # workflow_run uses the default branch. Never execute the triggering ref or artifact.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test scripts/store-updates.test.mjs
+      - id: release
+        run: node scripts/store-updates.mjs gate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  submit:
+    needs: verify
+    if: needs.verify.outputs.tag != '' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        store: [chrome, firefox, edge]
+    concurrency:
+      group: submit-${{ matrix.store }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-packages
+          path: packages
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - if: matrix.store == 'chrome'
+        run: node scripts/store-updates.mjs chrome
+        env:
+          VERSION_TAG: ${{ needs.verify.outputs.tag }}
+          PACKAGE_DIGEST: ${{ needs.verify.outputs.chrome }}
+          CHROME_CLIENT_ID: ${{ secrets.CHROME_CLIENT_ID }}
+          CHROME_CLIENT_SECRET: ${{ secrets.CHROME_CLIENT_SECRET }}
+          CHROME_REFRESH_TOKEN: ${{ secrets.CHROME_REFRESH_TOKEN }}
+          CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          CHROME_EXTENSION_ID: ${{ secrets.CHROME_EXTENSION_ID }}
+      - if: matrix.store == 'firefox'
+        run: node scripts/store-updates.mjs firefox
+        env:
+          VERSION_TAG: ${{ needs.verify.outputs.tag }}
+          PACKAGE_DIGEST: ${{ needs.verify.outputs.firefox }}
+          AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+          AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
+          AMO_ADDON_ID: ${{ secrets.AMO_ADDON_ID }}
+      - if: matrix.store == 'edge'
+        run: node scripts/store-updates.mjs edge
+        env:
+          VERSION_TAG: ${{ needs.verify.outputs.tag }}
+          PACKAGE_DIGEST: ${{ needs.verify.outputs.chrome }}
+          EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}

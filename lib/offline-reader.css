@@ -1,0 +1,173 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+html:has(dialog.offline-reader[open]) {
+  overflow: hidden;
+}
+dialog.offline-reader {
+  width: min(780px, calc(100vw - 48px));
+  max-width: none;
+  max-height: min(90dvh, 1100px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 28px 100px #0004, 0 6px 24px #0001;
+  font: 14px/1.45 system-ui, sans-serif;
+  text-align: start;
+}
+dialog.offline-reader[open] {
+  display: flex;
+  flex-direction: column;
+}
+.offline-reader::backdrop {
+  background: light-dark(#14151b70, #000a);
+}
+.offline-reader .offline-toolbar,
+.offline-reader .offline-tools {
+  display: flex;
+  align-items: center;
+}
+.offline-reader .offline-toolbar {
+  flex: none;
+  padding: 10px 14px 10px 22px;
+  gap: 9px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+}
+.offline-reader .offline-toolbar > svg {
+  color: var(--muted);
+}
+.offline-reader .offline-tools {
+  margin-inline-start: auto;
+  gap: 2px;
+}
+.offline-reader .offline-tools span {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-inline-end: 5px;
+}
+.offline-reader .offline-tools button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.offline-reader .offline-tools button:last-child {
+  margin-inline-start: 7px;
+  background: var(--selected);
+}
+.offline-reader .offline-tools button:hover {
+  background: light-dark(#e3e6ea, #404044);
+}
+.offline-reader .offline-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  outline-offset: -3px;
+}
+.offline-reader .offline-page {
+  max-width: 670px;
+  margin: auto;
+  padding: clamp(24px, 4vw, 46px) clamp(20px, 5vw, 44px) 42px;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.offline-reader .offline-source {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.offline-reader .offline-page h2 {
+  font: 650 clamp(23px, 3vw, 31px)/1.23 system-ui, sans-serif;
+  letter-spacing: -.025em;
+  margin: 0 0 24px;
+}
+.offline-reader .offline-page .snapshot {
+  color: inherit;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  max-width: none;
+  white-space: normal;
+  font: clamp(17px, 1.6vw, 19px)/1.72 Georgia, 'Times New Roman', serif;
+}
+.offline-reader .snapshot p {
+  margin: 0 0 1em;
+}
+.offline-reader .snapshot mark {
+  padding: .04em .08em;
+  border-radius: 3px;
+  scroll-margin-block: 16px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.offline-reader .snapshot mark[aria-current='true'] {
+  outline: 2px solid var(--focus, currentColor);
+  outline-offset: 1px;
+}
+.offline-reader .offline-reflection {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 22px;
+  font-size: 14px;
+}
+.offline-reader .offline-reflection input {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin: 9px 0;
+  min-height: 38px;
+}
+.offline-reader .offline-reflection button {
+  font: 500 13px/1.4 system-ui, sans-serif;
+  background: var(--selected);
+  min-height: 34px;
+}
+.offline-reader .offline-reflection button:disabled {
+  opacity: .55;
+}
+.offline-reader .offline-reflection [role='status'] {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 520px) {
+  dialog.offline-reader {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+  .offline-reader .offline-toolbar {
+    padding: 8px 8px 8px 14px;
+    gap: 6px;
+  }
+  .offline-reader .offline-toolbar > svg {
+    display: none;
+  }
+  .offline-reader .offline-tools button:last-child {
+    margin-inline-start: 2px;
+  }
+  .offline-reader .offline-tools span {
+    font-size: 11px;
+    margin-inline-end: 0;
+  }
+}
+@media (pointer: coarse) {
+  .offline-reader .offline-tools button {
+    width: 40px;
+    min-width: 40px;
+    min-height: 42px;
+  }
+}

@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Contributor agreement
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created]
+permissions:
+  actions: write
+  contents: read
+  pull-requests: write
+  statuses: write
+  issues: write
+jobs:
+  agreement:
+    if: github.event_name == 'pull_request_target' || (github.event.issue.pull_request && (github.event.comment.body == 'recheck' || github.event.comment.body == 'I have read the CLA Document and I hereby sign the CLA'))
+    runs-on: ubuntu-latest
+    steps:
+      # Do not check out, run, or interpolate code supplied by a pull request.
+      - name: Require reviewed terms and a private signature repository
+        env:
+          TARGET: ${{ vars.CLA_SIGNATURE_REPOSITORY }}
+          REVIEWED: ${{ vars.CLA_REVIEWED }}
+          SIGNING_TOKEN: ${{ secrets.CLA_SIGNATURE_TOKEN }}
+        run: |
+          test "$REVIEWED" = true && test -n "$TARGET" && test -n "$SIGNING_TOKEN" || {
+            echo "External contributions are paused pending legal review and private signature storage."
+            exit 1
+          }
+      - uses: contributor-assistant/github-action@v2.6.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PERSONAL_ACCESS_TOKEN: ${{ secrets.CLA_SIGNATURE_TOKEN }}
+        with:
+          path-to-signatures: 'signatures/v1/cla.json'
+          path-to-document: 'https://github.com/${{ github.repository }}/blob/main/CLA.md'
+          remote-organization-name: ${{ github.repository_owner }}
+          remote-repository-name: ${{ vars.CLA_SIGNATURE_REPOSITORY }}
+          branch: main

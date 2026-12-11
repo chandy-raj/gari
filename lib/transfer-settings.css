@@ -1,0 +1,334 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.transfer-wrap,
+.backup-wrap {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 840px;
+  font:
+    400 13px/1.4 system-ui,
+    sans-serif;
+  --io-fill: var(--surface, light-dark(#fff, #272727));
+  --io-cut: color-mix(in srgb, currentColor 12%, transparent);
+  --io-control: color-mix(in srgb, currentColor 8%, transparent);
+  --io-green: var(--green-ink, light-dark(#24652b, #91dc83));
+  --io-warn: light-dark(#874519, #e7b781);
+  --io-secondary: light-dark(#636363, #b5b5b5);
+}
+.transfer-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.io-card,
+.backup-panel {
+  background: var(--io-fill);
+  box-shadow: 0 0 0 1px var(--io-cut);
+  border-radius: 12px;
+  min-width: 0;
+}
+.transfer-wrap .io-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 17px;
+  overflow-wrap: anywhere;
+}
+.settings-open .transfer-wrap .io-card h3,
+.backup-wrap .bk-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font:
+    600 14px/1.4 system-ui,
+    sans-serif;
+}
+.io-card h3 svg,
+.bk-name svg {
+  height: 17px;
+  width: 17px;
+  color: var(--io-green);
+  flex: none;
+  stroke-width: 1.9;
+}
+:is(.transfer-wrap, .backup-wrap) :is(input, button, select, label, summary, output, fieldset, legend) {
+  font: inherit;
+  color: inherit;
+  box-sizing: border-box;
+}
+:is(.transfer-wrap, .backup-wrap) :is(p, small, output) {
+  display: block;
+  margin: 0;
+  color: var(--io-secondary);
+  font-size: 12px;
+  line-height: 1.45;
+}
+:is(.transfer-wrap, .backup-wrap) :is(input, button, select, summary) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  border-radius: 7px;
+  border: 0;
+  padding: 5px 10px;
+}
+:is(.transfer-wrap, .backup-wrap) :is(select, input:not([type='radio'], [type='checkbox'])),
+.io-actions > button:not(.io-link, .io-primary, .io-remove),
+:is(.transfer-wrap, .backup-wrap) .io-button {
+  background: var(--io-control);
+  color: inherit;
+}
+:is(.transfer-wrap, .backup-wrap) :is(button, summary) {
+  font-weight: 500;
+  cursor: pointer;
+}
+:is(.transfer-wrap, .backup-wrap) button:not(.io-primary):hover {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+}
+:is(.transfer-wrap, .backup-wrap) .io-link,
+.io-disclosure > summary {
+  color: var(--io-green);
+  background: transparent;
+}
+:is(.transfer-wrap, .backup-wrap) button.io-primary {
+  color: white;
+  background: #2e7036;
+  border: 0;
+  padding: 7px 14px;
+  font-weight: 600;
+}
+:is(.transfer-wrap, .backup-wrap) button.io-primary:hover {
+  background: #225f2c;
+}
+:is(.transfer-wrap, .backup-wrap) button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+:is(.transfer-wrap, .backup-wrap) :is(button, summary, input, select):focus-visible {
+  outline: 2px solid var(--io-green);
+  outline-offset: 2px;
+}
+:is(.transfer-wrap, .backup-wrap) details.io-disclosure {
+  border: 0;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+}
+:is(.transfer-wrap, .backup-wrap) .io-disclosure > summary {
+  padding: 6px 0;
+  color: var(--io-green);
+  font-size: 12px;
+}
+:is(.transfer-wrap, .backup-wrap) .io-disclosure p + p {
+  margin-top: 6px;
+}
+.io-card .io-drop {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 96px;
+  border: 1px dashed color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 2%, transparent);
+}
+.io-drop > svg {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 3px;
+  stroke-width: 1.5;
+  color: var(--muted);
+}
+.io-card .io-drop.over {
+  border-color: var(--io-green);
+  background: color-mix(in srgb, var(--io-green) 10%, transparent);
+}
+.io-card .io-hint {
+  margin-bottom: -9px;
+}
+.io-card ul {
+  padding-left: 17px;
+  max-height: 190px;
+  overflow: auto;
+  font-size: 12px;
+  margin: 0;
+}
+.io-card ul.io-files {
+  list-style: none;
+  padding: 0;
+}
+.io-files li,
+.io-scope,
+.bk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.io-files li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--io-cut);
+}
+:is(.io-card, .bk-head, .bk-task) .io-remove {
+  padding: 4px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+}
+.io-remove svg,
+.io-option svg,
+.io-warning svg {
+  height: 16px;
+  width: 16px;
+  flex: none;
+  color: var(--io-secondary);
+}
+.io-scope select {
+  flex: 1;
+}
+.io-stats,
+.io-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.io-actions {
+  justify-content: flex-end;
+}
+.io-stats {
+  font-size: 12px;
+  gap: 0;
+  color: var(--io-secondary);
+}
+.io-stats > span + span:before {
+  content: ' · ';
+  white-space: pre;
+}
+:is(.io-card, .bk-task) fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.io-card .io-warning {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12px;
+}
+.io-warning svg {
+  color: var(--io-warn);
+  width: 14px;
+  margin-top: 1px;
+}
+:is(.io-card, .bk-row) output {
+  color: var(--io-green);
+  overflow-wrap: anywhere;
+}
+:is(.io-card, .bk-row) [role='alert'],
+.io-errors li,
+.backup-wrap .io-danger {
+  color: light-dark(#983125, #ffad9d);
+}
+.backup-wrap .bk-row {
+  margin: 0 15px;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+}
+.backup-wrap .bk-row + .bk-row {
+  border-top: 1px solid var(--io-cut);
+}
+.bk-row .bk-head {
+  min-height: 38px;
+}
+.bk-row .bk-head .bk-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+.bk-name small {
+  font-weight: 400;
+  margin-top: 2px;
+}
+.bk-head .io-actions {
+  gap: 12px;
+}
+.bk-head .io-button {
+  min-width: 76px;
+}
+.backup-wrap .bk-head .bk-switch {
+  min-height: 0;
+}
+.bk-row > output {
+  margin: 7px 0 0 26px;
+}
+.bk-task,
+.bk-form,
+.bk-form fieldset {
+  display: grid;
+  gap: 9px;
+  justify-items: start;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.bk-task {
+  padding: 12px 0 4px 26px;
+}
+.bk-task .io-actions {
+  justify-content: flex-start;
+}
+.bk-task label {
+  display: grid;
+  gap: 4px;
+  width: min(100%, 365px);
+  font-size: 12px;
+}
+.bk-task label input {
+  width: 100%;
+}
+.bk-task .io-actions input {
+  max-width: 100%;
+  flex: 1 1 240px;
+}
+.bk-task button {
+  font-size: 12px;
+}
+@container (max-width:600px) {
+  .transfer-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width:440px) {
+  .bk-row .bk-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+  }
+  .bk-head .io-actions {
+    justify-content: space-between;
+    padding-left: 26px;
+  }
+  .bk-head .io-actions .io-link {
+    padding-left: 0;
+  }
+  .bk-task {
+    padding-left: 0;
+  }
+}
+@media (pointer: coarse) {
+  :is(.backup-wrap, .transfer-wrap)
+    :is(button, summary, select, input:not([type='checkbox'], [type='radio'])) {
+    min-height: 44px;
+  }
+  :is(.backup-wrap, .transfer-wrap) button.io-remove {
+    width: 44px;
+  }
+  .bk-head .io-actions {
+    min-height: 44px;
+  }
+}

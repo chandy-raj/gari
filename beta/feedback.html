@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' file:; form-action 'none'; base-uri 'none'"><title>Gari · Feedback</title>
+<style>
+@font-face{font-family:Montserrat;src:url(extension/fonts/Montserrat.woff2)}
+@font-face{font-family:Nunito;src:url(extension/fonts/Nunito.woff2)}
+:root{color-scheme:dark;background:light-dark(#f7f5f2,#000000);color:light-dark(#1f1f1f,#edebe7);font:18px/1.5 Nunito,sans-serif}main{max-width:640px;margin:8vh auto;padding:16px}h1,label,button{font-family:Montserrat,sans-serif}label{display:block;font-size:16px;margin-top:24px}textarea,select,button{display:block;font:inherit;color:inherit;background:transparent;border:1px solid #8a8580;border-radius:6px;min-height:44px;padding:8px;margin-block:8px;max-width:100%;box-sizing:border-box}textarea{width:100%}button{cursor:pointer;background:#e8cd87;color:#1f1f1f;padding-inline:24px} :focus-visible{outline:3px solid #7599b2;outline-offset:3px}
+</style>
+<main><h1>Gari feedback</h1><p>Keep names, private URLs and reading material out of your answers. This form stays on your device.</p>
+<label for="result">Could you find the note offline?</label>
+<select id="result"><option>Yes, without help</option><option>Yes, with help</option><option>No</option><option>I stopped earlier</option></select>
+<label for="lost">Did any text go missing?</label><select id="lost"><option>No</option><option>Yes</option><option>Unsure</option></select>
+<label for="change">Where did you get stuck? What would you change?</label><textarea id="change" rows="4"></textarea>
+<button type="button">Copy feedback</button><p role="status"></p><textarea hidden id="copy" aria-label="Feedback to copy" rows="5" style="display:none"></textarea></main>
+<script>
+document.querySelector('button').onclick=async()=>{
+ const value=['Gari · Chrome pilot',...Array.from(document.querySelectorAll('label'),label=>label.innerText+' '+document.getElementById(label.htmlFor).value)].join('\n');
+ const status=document.querySelector('[role=status]');
+ try{await navigator.clipboard.writeText(value);status.textContent='Copied. Paste your feedback in a reply to your invitation.'}
+ catch{const box=document.getElementById('copy');box.style.display='block';box.hidden=false;box.value=value;box.select();status.textContent='Copy the selected text and reply to your invitation.'}
+};
+</script></html>

@@ -1,0 +1,215 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.study {
+  --study-soft: light-dark(#625d57, #b2aba5);
+  --study-line: light-dark(#e6e2dc, #232323);
+  --study-face: light-dark(#fffdfa, #0b0b0b);
+  color: light-dark(#1f1f1f, #edebe7);
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  max-width: 42rem;
+  overflow-wrap: anywhere;
+  font:
+    400 14px/1.5 GariNunito,
+    'Nunito Variable',
+    sans-serif;
+}
+.study :is(h3, button, summary, label, select, strong) {
+  font:
+    550 13px/1.4 GariMontserrat,
+    'Montserrat Variable',
+    sans-serif;
+}
+.study h3 {
+  font-weight: 650;
+  font-size: 17px;
+  margin: 0;
+}
+.study :is(p, output) {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.study .study-actions,
+.study .study-heading,
+.study label.study-check {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.study .study-heading {
+  justify-content: space-between;
+}
+.study :is(.study-packs, .study-editor, .study-row, fieldset, .study-preview) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.study .study-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--study-line);
+}
+.study .study-preview {
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--study-face);
+}
+.study .study-preview p + p {
+  border-top: 1px solid var(--study-line);
+  padding-top: 8px;
+}
+.study small {
+  color: var(--study-soft);
+  font-size: 13px;
+  display: block;
+}
+.study label {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+.study :is(select, input:not([type='checkbox']), textarea, button, summary) {
+  min-height: 44px;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  white-space: normal;
+  padding: 8px;
+  margin: 0;
+  border-radius: 6px;
+}
+.study :is(select, input:not([type='checkbox']), textarea) {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--study-face);
+  border: 1px solid light-dark(#847c74, #82786f);
+}
+.study textarea {
+  font:
+    400 14px/1.5 GariNunito,
+    'Nunito Variable',
+    sans-serif;
+  resize: vertical;
+}
+.study :is(button, summary) {
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  min-width: 44px;
+}
+.study button:hover,
+.study summary:hover {
+  background: light-dark(#eae6df, #232323);
+}
+.study button.study-primary {
+  background: light-dark(#1f1f1f, #edebe7);
+  color: light-dark(#f7f5f2, #141414);
+  padding: 8px 12px;
+}
+.study :is(button, textarea, select, input):disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.study input[type='checkbox'] {
+  min-height: 18px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 0;
+}
+.study label.study-check {
+  min-height: 44px;
+  cursor: pointer;
+  flex-wrap: nowrap;
+}
+.study :focus-visible {
+  outline: 2px solid light-dark(#315c72, #abd3e7);
+  outline-offset: 2px;
+}
+.study a {
+  color: inherit;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.study output:empty {
+  display: none;
+}
+.study details {
+  border-top: 1px solid var(--study-line);
+}
+.study summary {
+  line-height: 28px;
+}
+.study input::file-selector-button {
+  min-height: 32px;
+}
+/* Local Anki settings share the compact status/action layout. */
+.study .anki-connection {
+  padding: 12px 14px;
+  background: var(--selected, light-dark(#f2f1ed, #222));
+  border-radius: 12px;
+  gap: 6px;
+}
+.study .anki-connection .study-heading {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.study .anki-connection .study-heading h3 {
+  margin: 0;
+  font-size: 14px;
+}
+.study .anki-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--study-soft);
+}
+.study .anki-indicator::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.study .anki-indicator[data-connected='true']::before {
+  background: light-dark(#247b36, #6bcc71);
+}
+.study .anki-connection :is(button, summary, input, select) {
+  min-height: 32px;
+  padding-block: 4px;
+  font-size: 12px;
+}
+.study .anki-connection .anki-test {
+  margin-left: auto;
+  background: light-dark(#fff, #393939);
+  padding-inline: 11px;
+}
+.study .anki-connection :is(small, p, output) {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.study .anki-connection summary {
+  line-height: 24px;
+  padding-inline: 0;
+}
+.study .anki-connection fieldset {
+  gap: 10px;
+  padding: 3px 0 8px;
+}
+.study .anki-connection details {
+  border-top: 1px solid light-dark(#deddd8, #393939);
+}
+@media (pointer: coarse) {
+  .study .anki-connection :is(button, summary, input, select) {
+    min-height: 44px;
+  }
+}

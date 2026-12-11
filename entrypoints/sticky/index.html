@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'"
+    />
+    <title>Gari sticky</title>
+  </head>
+  <body>
+    <main hidden>
+      <header>
+        <button id="move" aria-label="Move sticky" title="Drag or use arrow keys">⠿</button>
+        <select aria-label="Sticky color">
+          <option value="ochre">Yellow</option>
+          <option value="moss">Green</option>
+          <option value="fjord">Blue</option>
+          <option value="clay">Pink</option>
+        </select>
+        <button id="min" aria-label="Minimize sticky" title="Minimize sticky">−</button>
+        <button id="delete" aria-label="Delete sticky" title="Delete sticky">×</button>
+      </header>
+      <textarea
+        aria-label="Sticky note"
+        spellcheck="false"
+        autocomplete="off"
+        placeholder="Write a note…"
+      ></textarea>
+      <article hidden></article>
+      <footer>
+        <button id="pin" aria-label="Pin to paragraph" title="Pin to paragraph">Pin</button>
+        <button id="preview">Preview</button>
+        <button hidden id="copy">Copy draft</button>
+        <button hidden id="retry">Retry</button>
+        <output role="status"></output>
+        <button id="resize" aria-label="Resize sticky" title="Drag or use arrow keys">◢</button>
+      </footer>
+    </main>
+    <button hidden id="restore" aria-label="Restore sticky" title="Restore sticky"></button>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

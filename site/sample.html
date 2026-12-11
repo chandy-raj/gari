@@ -1,0 +1,25 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<section class="sample">
+<h1>Try a sample</h1>
+<p>Select text and choose a color. Your notes stay in this tab until you reload or leave.</p>
+<div class="try-grid">
+<div>
+<h2>The bookshop</h2>
+<p id="passage">At daybreak the shopkeeper carried a chair across the street. From there she could read the spines in her window as if they belonged to somebody else. Every morning she found a book she had forgotten she owned.</p>
+<noscript>Highlighting this sample needs JavaScript. You can also <a href="index.html#demo-title">watch the silent demo</a> or <a href="docs.html">read the guide</a>.</noscript>
+<div id="sample-tools" hidden>
+<button type="button" class="link" id="sentence">Select a sentence</button>
+<div class="palette" role="group" aria-label="Highlight color">
+<button type="button" id="ochre" class="ochre">Ochre</button>
+<button type="button" id="moss" class="moss">Moss</button>
+<button type="button" id="fjord" class="fjord">Fjord blue</button>
+<button type="button" id="clay" class="clay">Clay</button>
+</div>
+<p id="sample-status" role="status"></p>
+<div id="editor" hidden><blockquote id="quote"></blockquote><label for="note">Note</label><textarea autocomplete="off" id="note" spellcheck="false" rows="3"></textarea><button type="button" class="primary" id="save">Save note</button></div>
+</div></div>
+<section id="sample-library" hidden>
+<div class="library-title"><h2>Library</h2><button type="button" class="link" id="reset">Reset</button></div>
+<label for="find">Find highlights and notes</label><input type="search" autocomplete="off" spellcheck="false" id="find"><p id="count" role="status"></p>
+<ul id="results"></ul></section></div>
+</section><script type="module" src="try.js"></script>

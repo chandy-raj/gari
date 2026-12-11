@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+@font-face { font-family:Montserrat; font-style:normal; font-weight:100 900; font-display:swap; src:url(./fonts/Montserrat.woff2) format('woff2'); }
+@font-face { font-family:Nunito; font-style:normal; font-weight:200 1000; font-display:swap; src:url(./fonts/Nunito.woff2) format('woff2'); }
+:root { color-scheme:dark; color:#edebe7; background:#000; }
+body { margin:0; }
+ul { list-style:none; padding:0; }
+li a { display:flex; align-items:center; min-height:44px; padding:8px 0; border-top:1px solid #1c1c1c; text-decoration-thickness:1px; text-underline-offset:4px; }
+a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+main { max-width:44rem; margin:48px auto; padding:16px; font:1rem/1.6 Nunito,sans-serif; overflow-wrap:anywhere; }
+h1,h2 { font-family:Montserrat,sans-serif; font-weight:550; }
+h1,h2 { font-size:1.125rem; }
+article { border-top:1px solid #8a8580; padding-block:16px; }
+a { color:inherit; }
+p { white-space:pre-wrap; }
+mark { color:#1f1f1f; background:#e8cd87; }
+.moss { background:#c7d4a7; }
+.fjord { background:#b4d2e1; }
+.clay { background:#e7bdb2; }
+article img { max-width:100%; height:auto; }

@@ -1,0 +1,122 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+:host { all: initial; color-scheme: dark; }
+[hidden] { display: none !important; }
+.bar, iframe, .status { box-sizing: border-box; position: fixed; z-index: 2147483647; background: light-dark(#f7f5f2,#000000); color: light-dark(#1f1f1f,#edebe7); border: 1px solid light-dark(#e6e2dc,#1c1c1c); border-radius: 6px; font: 1rem/1.5 GariNunito, sans-serif; }
+button, input, textarea { color: inherit; background: transparent; font: inherit; box-sizing: border-box; border: 1px solid light-dark(#8a8580,#a69c94); border-radius: 6px; min-height: 44px; }
+button { cursor: pointer; padding: 0 8px; min-width: 44px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid light-dark(#294f65,#9bc7dc); outline-offset: 2px; }
+.dot { font-size: 0; border: 0; padding: 0; }
+.dot::before { content: ''; display: block; width: 18px; height: 18px; margin: auto; border-radius: 50%; border: 1px solid #534b40; }
+.ochre::before { background: #e8cd87; }
+.moss::before { background: #c7d4a7; }
+.fjord::before { background: #b4d2e1; }
+.clay::before { background: #e7bdb2; }
+iframe { inset: 8px 8px 8px auto; width: min(360px, calc(100vw - 16px)); height: calc(100dvh - 16px); }
+iframe.sticky { position:absolute; inset:auto; z-index:2147483645; background:transparent; border:0; }
+button { font-family: GariMontserrat, sans-serif; }
+.status { bottom: 8px; left: 8px; max-width: calc(100vw - 16px); padding: 4px 8px; }
+
+.pin{position:absolute;right:16px;max-width:min(240px,65vw);max-height:180px;overflow:auto;background:#e8cd87;color:#1f1f1f;z-index:2147483645;font:16px/1.5 GariNunito,sans-serif;}
+
+
+:host([data-palette="light"]){color-scheme:light}
+
+.gari-strokes,.symbol-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483643}
+.gari-strokes{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar {
+  --icon-size: 17px;
+  --row-rule: light-dark(#cfcac2, #484744);
+  --button-hover: light-dark(#e2ded6, #363534);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: 3px;
+  background: light-dark(#fffefa, #141414);
+  border: 1px solid light-dark(#d9d6cf, #393836);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #0002;
+  line-height: 1;
+}
+.bar button, .status button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0;
+  min-height: 28px;
+  min-width: 28px;
+  border-radius: 5px;
+  font: 500 12px/1 GariMontserrat, sans-serif;
+}
+.bar button:hover, .bar [aria-expanded=true] { background: var(--button-hover) }
+.bar button:focus-visible { outline-offset: -2px }
+.bar svg {
+  display: block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bar .dot { min-width: 21px }
+.bar .dot::before { box-sizing: border-box; width: 14px; height: 14px; border: 1px solid #0002 }
+.bar .clay { margin-right: 4px }
+.bar .mark-picker { min-width: 22px }
+.bar .mark-picker svg { stroke-width: 2.2 }
+.bar .mark-picker[aria-expanded=true] svg { transform: rotate(180deg) }
+.bar .tool:focus-visible:after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  color: inherit;
+  background: light-dark(#fff,#101010);
+  padding: 6px 9px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.bar:has(.more-list:not([hidden])) {
+  min-width: min(238px, calc(100vw - 16px));
+  justify-content: space-between;
+}
+.bar .more-list { flex: 1 0 100%; width: 0; max-height: 55vh; overflow: auto; margin-top: 4px }
+.bar .reactions, .bar .mark-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  padding: 4px 0;
+  border-top: 1px solid var(--row-rule);
+}
+.bar .reactions { background: light-dark(#f4f2ec, #222221) }
+.bar .mark-tools { padding-bottom: 0 }
+.bar .more-list button[data-mark] {
+  position: relative;
+  min-height: 28px;
+  min-width: 28px;
+  font: 14px/1 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',system-ui,sans-serif;
+}
+.bar .more-list button[data-recent]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.bar .more-list:has(button:focus-visible)::after {
+  content: attr(data-hint);
+  font: 12px/1.4 GariNunito,sans-serif;
+  display: block;
+  text-align: center;
+  color: inherit;
+}
+.status{font-size:13px;padding:4px 10px;border-color:light-dark(#dedbd2,#333)}
+.status button{margin-left:8px;padding:0 4px;color:light-dark(#2f637e,#b4d2e1)}
+@media(pointer:coarse){.bar button,.bar .dot,.bar .mark-picker,.bar .more-list button[data-mark],.status button{min-width:44px;min-height:44px}.bar{justify-content:center;max-width:min(280px,calc(100vw - 16px))}}

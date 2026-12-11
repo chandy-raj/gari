@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Enable in Obsidian under Settings → Appearance → CSS snippets. */
+.callout[data-callout="gari-ochre"] { --callout-color: 232, 205, 135; }
+.callout[data-callout="gari-moss"] { --callout-color: 199, 212, 167; }
+.callout[data-callout="gari-fjord"] { --callout-color: 180, 210, 225; }
+.callout[data-callout="gari-clay"] { --callout-color: 231, 189, 178; }
+.callout[data-callout^="gari-"] {
+  background-color: rgb(var(--callout-color));
+  --text-normal: #1f1f1f;
+  --callout-title-color: #1f1f1f;
+  --callout-content-color: #1f1f1f;
+  color: #1f1f1f;
+}

@@ -1,0 +1,15 @@
+node_modules/
+.wxt/
+.output/
+test-results/
+playwright-report/
+coverage/
+test-results.json
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.p8
+*.mobileprovision

@@ -1,0 +1,7 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+body{margin:0;background:light-dark(#f7f5f2,#000000);color:light-dark(#1f1f1f,#edebe7);font:16px/1.5 'Nunito Variable',sans-serif}
+main{display:grid;padding:16px;gap:8px}
+strong{font-family:'Montserrat Variable',sans-serif}
+a{color:inherit;min-height:44px;display:flex;align-items:center}
+
+:root[data-palette="light"]{color-scheme:light}

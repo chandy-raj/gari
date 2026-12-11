@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test scripts/store-updates.test.mjs scripts/identity.test.mjs
+      - run: node scripts/check-licenses.mjs
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --coverage
+      - run: npm audit --audit-level=high
+      - run: npm ci --prefix companion
+      - run: npm test --prefix companion
+      - run: npm audit --prefix companion --audit-level=high
+      - run: npm run build
+      - run: npm run build:beta
+      - run: npm run package:beta
+      - run: npm run build:firefox
+      - run: npm run build:safari
+      - run: npm run build:pwa
+      - run: node scripts/audit-bundle.mjs
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run e2e
+      - run: bash scripts/ci-server.sh
+      - if: always()
+        run: node scripts/parity.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification
+          path: |
+            docs/PARITY.md
+            test-results/
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: node scripts/parity.mjs --release
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          for target in chrome-mv3 firefox-mv3 safari-mv3 pwa
+          do
+            (cd ".output/$target" && zip -qr "../gari-$target.zip" .)
+          done
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-packages
+          path: .output/gari-*.zip
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  release:
+    needs: [check, secrets]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-packages
+      - run: gh release create "$GITHUB_REF_NAME" ./*.zip --repo "$GITHUB_REPOSITORY" --generate-notes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

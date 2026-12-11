@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Website
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix site
+      - run: npx playwright install --with-deps chromium
+        working-directory: site
+      - name: Build static pages
+        run: npm run build --prefix site
+        env:
+          GARI_SITE_URL: ${{ vars.GARI_SITE_URL }}
+          GARI_CHROME_URL: ${{ vars.GARI_CHROME_URL }}
+          GARI_FIREFOX_URL: ${{ vars.GARI_FIREFOX_URL }}
+          GARI_EDGE_URL: ${{ vars.GARI_EDGE_URL }}
+          GARI_OPERA_URL: ${{ vars.GARI_OPERA_URL }}
+          GARI_SAFARI_URL: ${{ vars.GARI_SAFARI_URL }}
+          COFFEE_URL: ${{ github.event.repository.private == false && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.COFFEE_URL || '' }}
+          LICENSE_EMAIL: ${{ github.event.repository.private == false && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.LICENSE_EMAIL || '' }}
+      - name: Check links, axe, no-script pages, sample and privacy proxy
+        run: npm test --prefix site
+      - name: Lighthouse CI
+        run: npm run lighthouse --prefix site
+      - name: Stage verified website
+        if: github.event.repository.private == false && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/dist
+          include-hidden-files: true
+
+  deploy:
+    needs: site-check
+    if: github.event.repository.private == false && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publish to GitHub Pages
+        id: publish
+        uses: actions/deploy-pages@v4

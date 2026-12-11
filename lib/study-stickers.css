@@ -1,0 +1,73 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.sticker-picker {
+  margin: 6px 0 8px;
+  padding: 6px 9px 9px;
+  background: light-dark(#fff, #19191b);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px light-dark(#0001, #ffffff0b);
+  container-type: inline-size;
+}
+.sticker-heading, .sticker-current {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+  min-height:29px;
+}
+.sticker-heading strong {
+  padding-left:3px;
+  font:650 12px/1.3 GariNunito,sans-serif;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sticker-picker button {
+  padding:0;
+  margin:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:26px;
+  min-width:26px;
+  gap:3px;
+  color:var(--muted);
+  font:600 11.5px/1.3 GariNunito,sans-serif;
+}
+.sticker-picker button:not(:disabled):hover,.sticker-picker button[aria-pressed=true] {
+  background:light-dark(#e9efea,#ffffff10);
+  color:inherit;
+}
+.sticker-picker button[aria-pressed=true] {box-shadow: inset 0 0 0 1px var(--accent)}
+.sticker-picker .sticker-add {color:var(--accent);padding-inline:5px}
+.sticker-picker .sticker-divider {margin-top:7px;padding-top:5px;border-top:1px solid light-dark(#0001,#ffffff16)}
+.sticker-current {border-bottom:1px solid var(--line);margin-bottom:4px}
+.study-cues,.sticker-grid {
+  display:grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  justify-items:center;
+  gap:2px 0;
+}
+.sticker-grid {margin-top:3px}
+.sticker-picker .study-cue {
+  width: min(44px,100%);
+  height:44px;
+  flex-direction:column;
+  gap:3px;
+  white-space:nowrap;
+  font-size:10px;
+  letter-spacing:-.15px;
+}
+.study-cue span {display:grid;place-items:center;width:23px;height:23px;border-radius:7px}
+.sticker-picker .sticker-tile {height:34px;width:min(100%,38px);border-radius:8px}
+.sticker-tile :is(svg,img) {width:25px;height:25px;object-fit:contain;display:block}
+.sticker-tile:not(:disabled):hover :is(svg,img){transform:rotate(-5deg) scale(1.07)}
+.sticker-status,.pack-confirm {font:500 12px/1.45 GariNunito,sans-serif;margin:6px 3px}
+.pack-confirm div{display:flex;gap:10px;justify-content:flex-end}
+.pack-confirm div button:last-child {color:light-dark(#952537,#ffada9)}
+@container (max-width: 234px) {
+  .study-cues{grid-template-columns:repeat(3,1fr)}
+  .sticker-grid{grid-template-columns:repeat(4,1fr)}
+}
+@container (min-width: 400px) {
+  .sticker-grid{grid-template-columns:repeat(auto-fit,minmax(32px,1fr))}
+}

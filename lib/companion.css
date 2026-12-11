@@ -1,0 +1,58 @@
+.mcp-panel {
+  max-width: 680px;
+}
+.mcp-panel .mcp-head,
+.mcp-panel .mcp-health > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mcp-panel .mcp-health {
+  background: var(--selected);
+  border-radius: 11px;
+  overflow: hidden;
+  padding: 0 14px;
+  margin: 6px 0;
+}
+.mcp-panel .mcp-health > div {
+  padding: 10px 0;
+  font-size: 13px;
+}
+.mcp-panel .mcp-health > div + div {
+  border-top: 1px solid var(--line);
+}
+.mcp-panel .mcp-health > div span:last-child,
+.mcp-panel p {
+  color: var(--muted);
+}
+.mcp-panel .mcp-how code,
+.mcp-panel .mcp-health > div span {
+  overflow-wrap: anywhere;
+}
+.mcp-panel .mcp-how code {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: var(--selected);
+  user-select: all;
+}
+.mcp-panel fieldset {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-inline-size: 0;
+}
+.mcp-panel fieldset label {
+  margin: 5px 0;
+}
+.mcp-panel ol {
+  font-size: 12px;
+  padding-left: 20px;
+}
+.mcp-panel :is(input, select) {
+  max-width: 100%;
+}
+.mcp-panel [role='alert'] {
+  color: inherit;
+}

@@ -1,0 +1,8 @@
+{
+ "result_count": 3,
+ "results": [
+  {"id":"15a52cbd-60b3-4138-a95e-c605f079047e","title":"Moss in shade","creator":"Fixture Museum","license":"cc0","foreign_landing_url":"https://museum.example/collection/moss","mature":false,"thumbnail":"https://untrusted.example/image.png"},
+  {"id":"02be2381-57c9-463c-80af-520b2a2195e4","title":"Forest floor","creator":null,"license":"pdm","foreign_landing_url":"https://museum.example/collection/forest","mature":false},
+  {"id":"0ca13c63-e578-4fc7-9467-d00b2230bc5f","title":"Unconfirmed license","creator":null,"license":"by-nc","foreign_landing_url":"https://museum.example/collection/other","mature":false}
+ ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "gari-mcp",
+  "version": "0.1.0",
+  "description": "Gari local SQLite, Native Messaging and MCP companion",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "gari-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "gari-callouts.css",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "5.9"
+  },
+  "exports": {
+    "./legacy": "./dist/legacy.js"
+  }
+}

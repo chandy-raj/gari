@@ -1,0 +1,32 @@
+Gari  ·  Chrome pilot  ·  0.3.3
+
+Allow about 15 minutes. Use sample text only. This unsigned local build runs on
+example.org and English Wikipedia. It saves in the current Chrome profile.
+Anyone with access to that profile could read the test library.
+
+1. Create a fresh desktop Chrome profile without signing in. Unzip the archive.
+2. Open chrome://extensions and turn on Developer mode. Choose Load unpacked
+   and select the extension folder next to this file. Keep the folder in place.
+3. On https://example.org/ select part of the paragraph. Pick a colored dot.
+   Try Undo. The note panel should stay closed.
+4. Select a passage again and click Highlight + Sticky Note. In the side
+   panel, type “Blue notebook”. In Tags type “research” and press Enter.
+   Wait for Saved. Reload and check the highlight.
+5. Select one word to try Dictionary. The bundled word lists are small
+   samples. You can import a local dictionary under the gear → Dictionaries.
+6. On https://en.wikipedia.org/wiki/Moss press Alt+L (Option+L on Mac).
+   Open Gari from Chrome’s Extensions menu. Choose Library → Read later.
+7. Go offline and reload Library. Search for “notebook”. Open Offline copy
+   and check the passage. Reconnect when you’re done.
+8. Open feedback.html in this folder if you want to record feedback.
+   The form prepares text locally. Review it before sharing it yourself.
+
+Try More marks for Underline, Sticky or Stickers. Key idea works offline.
+This pilot excludes cloud connections, Anki delivery
+and agent pairing. Google searches and external app actions can still open
+another tab or app if you choose them. Avoid real names and private URLs.
+
+If a save disappears, stop and record what happened just before it.
+No feedback is sent automatically. To finish, remove this test extension at
+chrome://extensions and delete the temporary profile. Delete downloaded
+exports and the unzipped folder separately. Keep your usual profile intact.

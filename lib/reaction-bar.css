@@ -1,0 +1,111 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+.gari-reactions {
+  --reaction-tint: light-dark(#f0f2f4, #303033);
+  --reaction-hover: light-dark(#e4e7ea, #414145);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 7px 0 2px;
+  min-width: 0;
+}
+section[data-search] > .gari-reactions:not([data-empty]) {
+  margin-inline-start: 12px;
+}
+.gari-reactions button {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  padding: 0;
+  min-width: 28px;
+  min-height: 26px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font: 15px/1 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+.gari-reactions .reaction-chip {
+  min-width: 32px;
+  background: var(--reaction-tint);
+}
+.gari-reactions .reaction-add {
+  color: var(--muted);
+}
+.gari-reactions .reaction-add svg {
+  width: 16px;
+  height: 16px;
+}
+.gari-reactions button:is(:hover, :focus-visible, [aria-expanded='true']) {
+  background: var(--reaction-hover);
+  color: light-dark(#252527, #fafafa);
+}
+.gari-reactions button:focus-visible {
+  outline: 2px solid var(--ring, var(--focus));
+  outline-offset: 1px;
+}
+/* Reserve just the end of the quote for the first reaction, never a blank row. */
+.gari-reactions[data-empty] {
+  position: relative;
+  margin: 0;
+}
+.gari-reactions[data-empty] > .reaction-add {
+  position: absolute;
+  inset-inline-end: 0;
+  bottom: -3px;
+}
+:is(.results article, section[data-search]):has(> .gari-reactions[data-empty]) > blockquote {
+  padding-inline-end: 32px;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.results article, section[data-search]):not(:hover, :focus-within)
+    > .gari-reactions[data-empty] > .reaction-add:not([aria-expanded='true']) {
+    opacity: 0;
+  }
+}
+.gari-reactions .reaction-picker {
+  position: fixed;
+  inset: auto;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: calc(100vw - 12px);
+  margin: 0;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: light-dark(#fff, #252527);
+  color: light-dark(#252527, #fafafa);
+  box-shadow: 0 4px 18px #0002, 0 1px 3px #0001;
+}
+.gari-reactions .reaction-picker button {
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+}
+.gari-reactions .reaction-picker button[aria-pressed='true'] {
+  background: light-dark(#e0f3e7, #234636);
+  border-color: light-dark(#75a88d, #69a989);
+}
+.gari-reactions [role='alert'] {
+  flex-basis: 100%;
+  font: 12px/1.4 system-ui, sans-serif;
+  color: light-dark(#a62321, #ff9894);
+}
+@media (pointer: coarse) {
+  .gari-reactions .reaction-picker button,
+  .gari-reactions .reaction-chip,
+  .gari-reactions:not([data-empty]) .reaction-add {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+@media (forced-colors: active) {
+  .gari-reactions .reaction-picker button[aria-pressed='true'] {
+    border-color: Highlight;
+  }
+}

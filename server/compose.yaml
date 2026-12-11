@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+services:
+  pocketbase:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - gari:/pb/pb_data
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  gari:

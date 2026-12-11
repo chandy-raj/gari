@@ -1,0 +1,38 @@
+# Gari sync threat model
+
+## Trust boundaries
+
+The signed-out library uses the browser’s IndexedDB. A page script must be treated as untrusted input. The extension and its background worker, the browser profile, operating system, vault key holder, and installed binary are trusted. The [local vault](LOCAL_STORAGE.md) encrypts records and local backups with non-extractable WebCrypto keys. A working copy of the browser profile may still let an attacker use those keys. Signing out locks remote access. Local data remains available to the person using this profile.
+
+The user can select an endpoint or use the endpoint configured at build time. The first explicit account action contacts the service. Starting sync is separate. The account service authenticates users and routes ciphertext. Email or an OAuth identity, account identifiers, membership and role assignments, request timing, record sizes and network addresses can be visible to operators. The default PocketBase log settings limit retention to one day and turn off IP and auth ID logging. Reverse proxies and hosting providers may log independently. Use a trusted HTTPS endpoint. HTTP is accepted only for loopback development.
+
+## Secrets and payloads
+
+- The browser generates an independent random 256-bit sync key. Keep a recovery copy. The server stores its SHA-256 verifier. A password reset restores login access but cannot recover this key.
+- Each text update uses AES-256-GCM with a fresh 96-bit nonce. Authenticated data binds the format, account and batch. An HKDF-derived HMAC key gives retries a stable private identifier. The server enforces uniqueness per owner. The client checks authentication before applying a remote update and commits local rows and pending changes in a single Dexie transaction.
+- Sync selects text, tags, selectors and metadata explicitly. Page snapshots, image bytes, PDF files and cover images stay local. URLs and note bodies may contain sensitive information and are encrypted inside the update.
+- Active sessions use the SDK’s in-memory auth store. No auth token or vault secret belongs in local storage. A one-hour bearer token is refreshed while the library is open. Each successful login gets a distinct random JWT ID. PocketBase retains a one-way digest, browser family, owner and last renewal time in a server-only table. Refresh replaces the digest, and revocation removes it. Authenticated requests and event streams check the session. Sign out everywhere rotates the account’s server token key. API calls rely on authorization headers, so cross-site form submissions lack the session bearer token.
+- An email-code request creates temporary keyed digests. A successful one-time verification creates or finds the account and consumes its challenge in a transaction. Only the original requesting tab holds the current challenge in memory. The account server and mail provider see the address and code. Mailbox compromise can enable sign-in. The sync key remains separate.
+- Legacy loopback email links contain a one-use PocketBase OTP and request identifier in the URL fragment. The requesting extension tab verifies the sender’s origin, exact sign-in path and pending request identifier before redeeming it. The standalone web library accepts the link in its sign-in field. The landing page removes the fragment from browser history on load. Treat the original email and any copied sign-in links as sensitive until expiry or use. An email login still requires the sync key.
+- Read-only links carry a fresh decryption key in the URL fragment. A link is a fixed snapshot of the previewed fields. Notes and sources require deliberate inclusion. Always-private records stay out. The viewer renders text nodes with no external assets. Sharing a private link or invitation grants the recipient a capability. History, clipboard, email, screenshots and recipients’ copies can retain it. Revoking a link blocks future downloads.
+- Each group has an independent random key. New invitations put a separate member wrapping secret in the URL fragment. Removing a member replaces the random group key, cancels pending invitations and wraps key history for remaining members. Remaining legacy members must accept fresh invitations before rotation. Membership integrity depends on an honest server. The server accepts an invitation once for up to seven days. Access rules enforce owner, editor and viewer roles independently of the UI. Group posts bind the group and author ID to the ciphertext.
+
+## Limitations and release gates
+
+A malicious server can withhold or replay updates. A compromised web host can replace the web library or share viewer JavaScript and steal keys. The installed extension’s trusted bundle limits this risk. A compromised device can disclose the current library. Members who retain a group key and old ciphertext can continue to read earlier content. Independent security review of membership changes and key rotation, abuse testing and disaster recovery exercises remain release gates. Concurrent edits of the same scalar metadata field follow Yjs conflict resolution. Deletions can win over concurrent edits. The append-only server retains encrypted history until account deletion, subject to operator backup retention.
+
+## Verification
+
+The live test runs its own temporary database, captures outgoing test emails in that directory, verifies a pre-created random test administrator before serving, and uses disposable headless browser profiles. It checks unauthorized access, deduplication, token revocation, deletion, wrong-key and corrupted-ciphertext behavior, concurrent offline edits, scoped read-only links, role enforcement and threaded replies. It also scans the actual SQLite files, logs and journals for distinctive synthetic private text. See [server setup](../server/README.md).
+
+## Mailbox ownership
+
+The default deployment denies direct creation of password accounts, even on loopback and when a reverse proxy appears local. A successful one-time code creates an account or rotates the password and token key of an unverified legacy account. Unverified records cannot establish or use a session in the default deployment. Only disposable test fixtures enable the older password creation path. Never use fixture configuration to serve a real deployment. Review and rotate any credentials from an older local password test before reusing a development database. The hosted client offers email codes. Password authentication is still a PocketBase feature, not an implementation of OPAQUE.
+
+## Markup, local agents and classroom transfers
+
+Study cues and sticker packs work offline. ZIP contents are bounded before decompression and decoded locally. Only still raster images re-encoded to WebP are saved. Previously saved external images keep their credits. A hostile page can detect the shape and position of overlays. Custom symbol text is confined to a closed layer, with note and image contents in extension frames.
+
+App lock requires confirmation from a previously synchronized companion before rotating the browser vault key. The companion revokes its token and records suspension across restarts. Browser unlock alone cannot resume agent access. The browser holds a recovery secret protected by its vault. Replacing the browser profile or losing the passphrase can leave a suspended mirror unrecoverable. A local user can still copy or read the companion database. There is no protection against an agent that already retained an earlier result.
+
+Classroom exports filter private entries and sticky notes. Received files are authenticated and projected to supported data fields. Free text, URLs, display names and the files themselves can disclose identity. Review content before distributing it.
