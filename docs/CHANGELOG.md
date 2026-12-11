@@ -33,7 +33,7 @@
 - Moved preferences to the top gear and private sharing into a reviewed Library action. Added quick organization, reading lenses, Synthesis and attributed group replies.
 - Added per-agent grants and revocation, encrypted companion text, an encrypted portable library backup, private link inventory and group key rotation.
 - Improved Kindle reconciliation, Readwise and Reader retries, watched-source checks and disabled network access for the two-site pilot’s extension pages.
-- Kept the original acceptance requirements and added [V2 verification notes](docs/V2.md). This build is unsigned.
+- Kept the original acceptance requirements and added [V2 verification notes](V2.md). This build is unsigned.
 
 ### Earlier preview
 
@@ -43,4 +43,4 @@
 
 - Added local annotation capture, offline search, migration, portable exports and a restricted Chrome pilot.
 - Added optional encrypted account sync, sharing, companion integrations, PDF annotation, outlines and classroom exchange.
-- Track remaining acceptance checks in [Diigo parity](docs/PARITY.md).
+- Track remaining acceptance checks in [Diigo parity](PARITY.md).

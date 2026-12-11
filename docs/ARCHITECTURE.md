@@ -7,8 +7,8 @@ WXT packages Manifest V3 entrypoints. The content script observes selections, pa
 1. Capture a quote, nearby text, UTF-16 offsets and a relative XPath. Match the exact quote and surrounding context after edits. Ambiguous positions require corroboration. Missing anchors stay visible.
 2. Store each record under a stable ID. Use Dexie transactions for grouped mutations. The library builds a MiniSearch index and renders bounded result sets. Separate stores hold PDF bytes, research outlines, classroom material and checkpoints.
 3. Portable formats preserve record IDs. Adapters collect rejected rows and conflicts. Importing an unchanged record again keeps the original.
-4. An unlocked account session reconciles local edits against a Yjs journal and sends authenticated ciphertext to PocketBase. The [threat model](docs/THREAT_MODEL.md) describes retained data and trust boundaries.
-5. The optional companion exchanges length-framed JSON with the extension. SQLite backs stdio MCP, optional loopback transports, Obsidian and Anki. See [companion protocols](docs/COMPANION.md).
+4. An unlocked account session reconciles local edits against a Yjs journal and sends authenticated ciphertext to PocketBase. The [threat model](THREAT_MODEL.md) describes retained data and trust boundaries.
+5. The optional companion exchanges length-framed JSON with the extension. SQLite backs stdio MCP, optional loopback transports, Obsidian and Anki. See [companion protocols](COMPANION.md).
 
 ## Maintenance
 

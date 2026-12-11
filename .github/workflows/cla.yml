@@ -33,7 +33,7 @@ jobs:
           PERSONAL_ACCESS_TOKEN: ${{ secrets.CLA_SIGNATURE_TOKEN }}
         with:
           path-to-signatures: 'signatures/v1/cla.json'
-          path-to-document: 'https://github.com/${{ github.repository }}/blob/main/CLA.md'
+          path-to-document: 'https://github.com/${{ github.repository }}/blob/main/docs/legal/CLA.md'
           remote-organization-name: ${{ github.repository_owner }}
           remote-repository-name: ${{ vars.CLA_SIGNATURE_REPOSITORY }}
           branch: main
