@@ -8,9 +8,10 @@ Gari (ಗರಿ, Kannada for feather) is a Chrome extension for highlighting web
 
 ## Get started
 
-1. Download and extract the ZIP from the [latest Chrome beta](https://github.com/chandy-raj/gari/releases/tag/gari-0.4.0-beta).
-2. Open `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked**. Select the folder containing `manifest.json`.
-3. Open or refresh a web page, select a passage, and choose a highlight color. Click the Gari toolbar icon to open the side panel.
+1. Download `Gari-0.4.0.zip` from the [Chrome beta’s Assets section](https://github.com/chandy-raj/gari/releases/tag/gari-0.4.0-beta) and unzip it.
+2. In Chrome, open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the **Gari-0.4.0 folder** created when you unzipped the download.
+4. Open or refresh a web page, then select some text to highlight it.
 
 If you already use Gari, export an encrypted backup before updating. Keep the same unpacked folder path to preserve your extension identity.
 
