@@ -18,7 +18,7 @@ The job exchanges the refresh token for short-lived access, [uploads the Chromiu
 
 Set `AMO_ADDON_ID` to the existing add-on GUID. It must match the packaged Gecko ID. Use the [Mozilla API authentication guide](https://mozilla.github.io/addons-server/topics/api/auth.html) to obtain `AMO_API_KEY` and `AMO_API_SECRET`. Complete the listed add-on metadata and license in advance.
 
-Each API request has a fresh, two-minute JWT. The job uploads the Firefox package to the listed channel, waits for validation, then submits a [new version with review source](https://mozilla.github.io/addons-server/topics/api/addons.html#version-create). The source ZIP comes from the tagged commit and includes the extension sources, assets, configuration, dependency lockfile, license and README. A reviewer can build it with Node 24, `npm ci` and `npm run build:firefox`. Update the archive allowlist in [the script](../scripts/store-updates.mjs) if build inputs move.
+Each API request has a fresh, two-minute JWT. The job uploads the Firefox package to the listed channel, waits for validation, then submits a [new version with review source](https://mozilla.github.io/addons-server/topics/api/addons.html#version-create). The source ZIP comes from the tagged commit and includes the extension sources, assets, configuration, dependency lockfile, license and README. A reviewer can build it with Node 24, `npm ci` and `npm run build:firefox`. Update the archive allowlist in [the script](../project/scripts/store-updates.mjs) if build inputs move.
 
 ### Edge Add-ons
 

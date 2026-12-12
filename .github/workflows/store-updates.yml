@@ -15,6 +15,9 @@ concurrency:
 
 jobs:
   verify:
+    defaults:
+      run:
+        working-directory: project
     if: >-
       github.event.repository.private == false &&
       github.event.workflow_run.conclusion == 'success' &&
@@ -44,6 +47,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
   submit:
+    defaults:
+      run:
+        working-directory: project
     needs: verify
     if: needs.verify.outputs.tag != '' && github.run_attempt == 1
     runs-on: ubuntu-latest
@@ -67,7 +73,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: release-packages
-          path: packages
+          path: project/packages
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - if: matrix.store == 'chrome'

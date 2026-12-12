@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-const criteria = JSON.parse(readFileSync("docs/criteria.json", "utf8"));
+const criteria = JSON.parse(readFileSync("../docs/criteria.json", "utf8"));
 const required=Object.entries({D:50,L:31,P:21}).flatMap(([prefix,n])=>Array.from({length:n},(_,i)=>prefix+'-'+String(i+1).padStart(2,'0')));
 const ids=criteria.map(row=>row[0].trim());
 if(ids.length!==required.length||required.some(id=>!ids.includes(id)))throw Error('Acceptance criteria are incomplete.');
@@ -59,7 +59,7 @@ for (const [key, feature, acceptance] of criteria) {
   );
 }
 rows.splice(2,0,passed+" of "+criteria.length+" requirements verified.","");
-writeFileSync("docs/PARITY.md", rows.join("\n") + "\n");
+writeFileSync("../docs/PARITY.md", rows.join("\n") + "\n");
 if (
   process.argv.includes("--release") &&
   (passed !== 102 || criteria.length !== 102 || new Set(criteria.map(row=>row[0].trim())).size!==102)

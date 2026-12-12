@@ -17,7 +17,7 @@ Product name **Gari**. Obtain trademark clearance before submission. Use the ful
 
 Select a passage to highlight it in one of four colors. Add a note, tag or collection. Search saved text, quotes, notes, and titles even when you’re offline. Recover unlocated highlights in the sidebar. Import Diigo, Kindle, Raindrop and browser bookmarks. Keep portable copies in Markdown, JSON, CSV or HTML. Optional encrypted sync connects a second device. Look up a word with an installed dictionary. Preview cards before sending them to local AnkiConnect. The optional companion connects to MCP clients and Obsidian.
 
-**Assets** [128 px icon](../public/icon/128.png), [1280 × 800 selection](assets/selection.png), [annotation](assets/annotation.png), [library](assets/grid-light.png), [dark mode](assets/list-dark.png), [440 × 280 tile](assets/tile-440.png), [1400 × 560 marquee](assets/tile-1400.png). [Listing specifications](https://developer.chrome.com/docs/webstore/cws-dashboard-listing)
+**Assets** [128 px icon](../project/public/icon/128.png), [1280 × 800 selection](assets/selection.png), [annotation](assets/annotation.png), [library](assets/grid-light.png), [dark mode](assets/list-dark.png), [440 × 280 tile](assets/tile-440.png), [1400 × 560 marquee](assets/tile-1400.png). [Listing specifications](https://developer.chrome.com/docs/webstore/cws-dashboard-listing)
 
 **Proposed privacy URL** https://gari.book/privacy.html · Verify HTTPS and the published policy before submission.
 
@@ -34,9 +34,9 @@ Select a passage to highlight it in one of four colors. Add a note, tag or colle
 
 Use the selection strip to highlight or start a note. Tag saved passages in the page panel. Read saved text in the library, organize work in collections, and import bookmarks or reader notes. Export your records at any time. Connect a self-hosted account for encrypted synchronization.
 
-**Assets** Use the [96 px icon](../public/icon/96.png) and the 1280 × 800 desktop images above after confirming Firefox UI parity. [Mozilla listing guide](https://extensionworkshop.com/documentation/develop/create-an-appealing-listing/)
+**Assets** Use the [96 px icon](../project/public/icon/96.png) and the 1280 × 800 desktop images above after confirming Firefox UI parity. [Mozilla listing guide](https://extensionworkshop.com/documentation/develop/create-an-appealing-listing/)
 
-**Reviewer test** Build from the source archive with Node 24, npm ci and npm run build:firefox. Load the resulting manifest temporarily. Save a passage and compare after a DOM edit. Review optional data transmission classifications before signing.
+**Reviewer test** Build from the source archive with Node 24. Run `npm ci` and `npm run build:firefox` in `project/`. Load the resulting manifest temporarily. Save a passage and compare after a DOM edit. Review optional data transmission classifications before signing.
 
 ## Edge Add-ons
 
@@ -63,7 +63,7 @@ Read without losing the passage you came for. Mark text, add a Markdown note, an
 
 Select text on an article and choose a muted highlight color. Save notes and searchable copies for later. Organize a reading list, import older annotations, and download your library in open formats.
 
-**Assets** Use the [64 px icon](../public/icon/64.png) and desktop captures. Verify current portal dimensions before upload.  
+**Assets** Use the [64 px icon](../project/public/icon/64.png) and desktop captures. Verify current portal dimensions before upload.
 **Reviewer test** Load the Chromium build in Opera developer mode. Select a paragraph and use the saved-page sidebar and Library.
 
 ## Safari and App Store

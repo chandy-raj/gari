@@ -6,12 +6,12 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 const read = (file) => readFileSync(file, 'utf8');
-const policy = read('docs/privacy.md');
+const policy = read('../docs/privacy.md');
 const words = policy.trim().split(/\s+/u).length;
 assert.ok(words < 600, 'Privacy policy must stay below 600 words');
 assert.match(
   read('site/content.mjs'),
-  /privacy:\s*['"]docs\/privacy\.md['"]/,
+  /privacy:\s*['"]\.\.\/docs\/privacy\.md['"]/,
   'Website must load the same privacy policy',
 );
 

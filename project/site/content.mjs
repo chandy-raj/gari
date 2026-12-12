@@ -18,15 +18,15 @@ export const slug = (val) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 const files = {
-  docs: 'docs/index.md',
-  migrate: 'docs/MIGRATION.md',
-  companion: 'docs/COMPANION.md',
-  classroom: 'docs/CLASSROOM.md',
-  privacy: 'docs/privacy.md',
-  threat: 'docs/THREAT_MODEL.md',
+  docs: '../docs/index.md',
+  migrate: '../docs/MIGRATION.md',
+  companion: '../docs/COMPANION.md',
+  classroom: '../docs/CLASSROOM.md',
+  privacy: '../docs/privacy.md',
+  threat: '../docs/THREAT_MODEL.md',
   server: 'server/README.md',
-  storage: 'docs/LOCAL_STORAGE.md',
-  folder: 'docs/FOLDER_SYNC.md',
+  storage: '../docs/LOCAL_STORAGE.md',
+  folder: '../docs/FOLDER_SYNC.md',
 };
 const routes = new Map(
   Object.entries(files).map(([route, path]) => [path.split('/').at(-1), route + '.html']),
@@ -35,7 +35,7 @@ function resolveLink(href, repo) {
   const [path, anchor] = href.split('#');
   const mapped = routes.get(path.split('/').at(-1));
   if (mapped) return mapped + (anchor ? '#' + anchor : '');
-  if (/^\.\.\/(e2e|tests)\/[\w.-]+\.ts$/.test(path))
+  if (/^\.\.\/project\/(e2e|tests)\/[\w.-]+\.ts$/.test(path))
     return repo ? repo + '/blob/main/' + path.slice(3) : 'source.html';
   return href.startsWith(WEBSITE + '/') ? href.slice(WEBSITE.length + 1) : href;
 }
@@ -173,8 +173,9 @@ export async function pages({ repo, license, links }) {
       'Source',
       `Build the ${name} browser extension and offline web library from source.`,
       `
-    <p>${repo ? sourceLink : 'Start with ' + sourceLink + '.'} Use Node.js 24 and npm. From the project root, run</p>
-    <pre><code>npm ci
+    <p>${repo ? sourceLink : 'Start with ' + sourceLink + '.'} Use Node.js 24 and npm. From the repository root, run</p>
+    <pre><code>cd project
+npm ci
 npm run build</code></pre>
     <h2>Browser extension</h2><p>Follow the <a href="install.html">instructions for your browser</a> to load the generated extension.</p>
     <h2>Web library</h2><p>Run <code>npm run build:pwa</code>. Serve <code>.output/pwa</code> on localhost or a trusted HTTPS origin. Each browser profile has its own library.</p>

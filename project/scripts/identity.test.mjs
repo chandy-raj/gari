@@ -10,7 +10,7 @@ test('Both icon palettes and share cards have the advertised size',async()=>{
    const {width,height}=await sharp('public/icon'+(theme==='dark'?'':'-light')+'/'+n+'.png').metadata()
    assert.deepEqual([width,height],[n,n])
   }
-  const {width,height}=await sharp('docs/assets/og-'+theme+'.png').metadata()
+  const {width,height}=await sharp('../docs/assets/og-'+theme+'.png').metadata()
   assert.deepEqual([width,height],[1200,630])
  }
 })

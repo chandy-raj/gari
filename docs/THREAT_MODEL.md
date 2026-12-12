@@ -23,7 +23,7 @@ A malicious server can withhold or replay updates. A compromised web host can re
 
 ## Verification
 
-The live test runs its own temporary database, captures outgoing test emails in that directory, verifies a pre-created random test administrator before serving, and uses disposable headless browser profiles. It checks unauthorized access, deduplication, token revocation, deletion, wrong-key and corrupted-ciphertext behavior, concurrent offline edits, scoped read-only links, role enforcement and threaded replies. It also scans the actual SQLite files, logs and journals for distinctive synthetic private text. See [server setup](../server/README.md).
+The live test runs its own temporary database, captures outgoing test emails in that directory, verifies a pre-created random test administrator before serving, and uses disposable headless browser profiles. It checks unauthorized access, deduplication, token revocation, deletion, wrong-key and corrupted-ciphertext behavior, concurrent offline edits, scoped read-only links, role enforcement and threaded replies. It also scans the actual SQLite files, logs and journals for distinctive synthetic private text. See [server setup](../project/server/README.md).
 
 ## Mailbox ownership
 

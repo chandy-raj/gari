@@ -1,6 +1,6 @@
 # Optional encrypted sync
 
-From the repository root, start the loopback service with Docker Compose.
+From the repository’s `project/` folder, start the loopback service with Docker Compose.
 
 ```sh
 docker compose -f server/compose.yaml up --build -d
@@ -48,4 +48,4 @@ npx playwright install chromium firefox webkit
 POCKETBASE=/absolute/path/to/pocketbase node server/integration.mjs --browser
 ```
 
-Omit `--browser` for the API and two-store transport tests. The full run also saves Playwright results under `server/test-results/`. See the [threat model](../docs/THREAT_MODEL.md) for boundaries and remaining work.
+Omit `--browser` for the API and two-store transport tests. The full run also saves Playwright results under `server/test-results/`. See the [threat model](../../docs/THREAT_MODEL.md) for boundaries and remaining work.

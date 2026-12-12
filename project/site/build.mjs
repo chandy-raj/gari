@@ -75,7 +75,7 @@ const home = `<section class="hero" aria-labelledby="title">
 </section>`;
 
 async function gifDimension(offset) {
-  return (await readFile('../docs/assets/demo.gif')).readUInt16LE(offset);
+  return (await readFile('../../docs/assets/demo.gif')).readUInt16LE(offset);
 }
 function layout(id, title, description, body) {
   const isHome = id === 'index';
@@ -142,7 +142,7 @@ const copy = (from, to = from.split('/').at(-1)) => copyFile(from, 'dist/' + to)
 for (const file of ['Montserrat.woff2', 'Nunito.woff2', 'Montserrat-OFL.txt', 'Nunito-OFL.txt'])
   await copy('../public/fonts/' + file);
 for (const file of ['og-dark.png', 'og-light.png', 'demo.gif', 'selection.png'])
-  await copy('../docs/assets/' + file);
+  await copy('../../docs/assets/' + file);
 for (const file of ['client.js', 'site.css', '../public/quill.svg', '../server/checksums.txt'])
   await copy(file);
 await copy('../public/icon/64.png', 'icon.png');

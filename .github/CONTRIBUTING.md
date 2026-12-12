@@ -1,6 +1,6 @@
 # Contribute
 
-Use Node 24. Install dependencies with `npm ci` and `npm ci --prefix companion`. Build the companion with `npm run build --prefix companion`. Install the isolated browser engines with `npx playwright install chromium firefox webkit`.
+Use Node 24 and run build commands from `project/`. Install dependencies with `npm ci` and `npm ci --prefix companion`. Build the companion with `npm run build --prefix companion`. Install the isolated browser engines with `npx playwright install chromium firefox webkit`.
 
 Write a failing test, make the smallest change that satisfies it, and run the checks in [the CI workflow](workflows/check.yml). Add a D-ID to the start of a browser test only when it exercises the whole acceptance criterion. Generate [parity](../docs/PARITY.md) from the full results with `node scripts/parity.mjs`. Include light and dark screenshots for interface changes. Use generated data.
 

@@ -1,8 +1,9 @@
 # Developing Gari
 
-From the project root, use Node.js 24 and npm to build the extension and run the checks.
+Use Node.js 24 and npm from the [project folder](../project/).
 
 ```sh
+cd project
 npm ci
 npm run build
 npm run typecheck
@@ -26,7 +27,7 @@ For the separate Everyday Chrome preview, run `npm ci` and `npm run build:everyd
 
 Everyday works on permitted HTTP and HTTPS pages. It excludes private windows and disables connected services. Click Gari to open Chrome’s side panel. Use Alt+J and Alt+K to move between highlights. Browser pages and the Chrome Web Store are restricted. Open local PDFs with **Add → Upload document**. The instructions below also cover the separate development build.
 
-Use Node.js 24 and npm from the repository root.
+Run commands from the repository’s `project/` folder.
 
 ```sh
 npm ci
@@ -35,6 +36,6 @@ npm run build
 
 In Chrome, Brave, Edge, Arc, Opera or Vivaldi, load `.output/chrome-mv3` as an unpacked extension. In Firefox, run `npm run build:firefox`, then load `.output/firefox-mv3/manifest.json` temporarily at `about:debugging`. For Safari, run `npm run build:safari`, then `npm run convert:safari` on a Mac with Xcode configured. Native signing and mobile validation are pending. Keep test builds private.
 
-For a restricted desktop Chrome test, run `npm run build:beta` after the Chrome build. Load `.output/private-beta` in a separate profile. [Pilot instructions](../beta/START-HERE.txt)
+For a restricted desktop Chrome test, run `npm run build:beta` after the Chrome build. Load `.output/private-beta` in a separate profile. [Pilot instructions](../project/beta/START-HERE.txt)
 
 For an installable web library, run `npm run build:pwa`. Serve `.output/pwa` from a dedicated HTTPS origin or localhost. Open it once online to cache the application. The extension and web library use separate storage. Transfer records with an export or an optional account.

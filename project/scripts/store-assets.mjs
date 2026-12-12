@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import sharp from 'sharp';
 import {mkdirSync,copyFileSync} from 'node:fs';
-const directory='docs/assets';
+const directory='../docs/assets';
 mkdirSync(directory,{recursive:true});
 const frames=['selection','annotation','grid-light','list-dark'];
 for(const name of frames){

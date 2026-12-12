@@ -18,7 +18,7 @@ Use the printed launcher command with your local MCP client. Read START-HERE.txt
 Using Node.js 24 or newer, run these commands in the repository. They build the local CLI and exercise the SDK with synthetic records and temporary databases.
 
 ```sh
-cd companion
+cd project/companion
 npm ci
 npm test
 ```
@@ -75,7 +75,7 @@ Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`), Wind
   "mcpServers": {
     "gari": {
       "command": "/absolute/path/to/node",
-      "args": ["/absolute/path/to/gari/companion/dist/cli.js"]
+      "args": ["/absolute/path/to/gari/project/companion/dist/cli.js"]
     }
   }
 }
@@ -95,7 +95,7 @@ For VS Code, add this to `.vscode/mcp.json`.
     "gari": {
       "type": "stdio",
       "command": "/absolute/path/to/node",
-      "args": ["/absolute/path/to/gari/companion/dist/cli.js"]
+      "args": ["/absolute/path/to/gari/project/companion/dist/cli.js"]
     }
   }
 }

@@ -4,7 +4,7 @@ The static site uses the product name, icon, fonts, screenshots and documentatio
 
 ## Local checks
 
-Use Node.js 24 and run these commands from the repository root. The root installation supplies the same search dependency as the extension.
+Use Node.js 24 and run these commands from the repository’s `project/` folder. The root installation supplies the same search dependency as the extension.
 
 ```sh
 npm ci --ignore-scripts

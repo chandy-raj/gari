@@ -27,10 +27,10 @@ Gari saves notes and highlights in your browser profile by default and works wit
 
 ## For contributors
 
-- Start with the [development guide](docs/DEVELOPMENT.md) to build from source and run checks.
+- Start with the [development guide](docs/DEVELOPMENT.md) to build from source and run checks in [project/](project/).
 - Read the [architecture](docs/ARCHITECTURE.md) and [contribution guidelines](.github/CONTRIBUTING.md) before sending a change.
 - Use the [security policy](.github/SECURITY.md) to report vulnerabilities privately.
 
 ## License
 
-Gari is distributed under the [GNU Affero General Public License v3.0 or later](LICENSE). [Third-party notices](docs/legal/THIRD_PARTY_NOTICES.md)
+Gari is distributed under the [GNU Affero General Public License v3.0 or later](LICENSE). [Third-party notices](docs/legal/THIRD_PARTY_NOTICES.md) · [Citation](docs/CITATION.cff)
